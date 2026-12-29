@@ -37,11 +37,10 @@ The About page opens at `#about-draft42`. Add `?line=7` to the address to repeat
 
 ## Publish
 
-Pushing to `main` builds the site. To publish it on GitHub Pages, switch Pages on once under **Settings > Pages >
-Source > GitHub Actions**, then run **Actions > Build and deploy > Run workflow**. Later pushes to `main` publish by
-themselves.
+The site is live at https://draftfortytwo.github.io/draft42-website/. Every push to `main` builds and publishes it, using
+`.github/workflows/deploy.yml`. In **Settings > Pages**, the source must stay on **GitHub Actions**.
 
-A Pages site is public on the internet even when this repository is private. `index.html` has a `noindex` line that asks search engines to stay away; remove it at launch.
+`index.html` has a `noindex` line that asks search engines to stay away. Remove it at launch.
 
 ## Still placeholders
 
