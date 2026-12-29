@@ -5,6 +5,7 @@
   background: #fff;
 }
 .desk {
+  touch-action: pan-y; /* sideways swipes move the folders */
   position: sticky;
   top: 0;
   height: 100vh;

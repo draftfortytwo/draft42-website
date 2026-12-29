@@ -182,7 +182,7 @@ export function folders(box, signal) {
       open0 = smooth((come - 0.55) / 0.45),
       cx = W * (wide ? 0.52 : 0.5),
       cy = H * (wide ? 0.6 : 0.555),
-      slope = wide ? 0.36 : 0.62;
+      slope = wide ? 0.36 : 0; // on phones the row is level and runs from left to right
     let busy = p !== goal || !idle;
     for (const f of all) {
       const o = f.i - p,
@@ -200,7 +200,7 @@ export function folders(box, signal) {
       if (seen !== f.seen) f.e.style.visibility = (f.seen = seen) ? '' : 'hidden';
       if (!seen) continue;
       const s = mix(0.44, 1, A),
-        tilt = mix(27, 9, A),
+        tilt = mix(wide ? 27 : 9, 9, A),
         want = over === f ? 1 : 0;
       f.lift = still.matches ? want : mix(f.lift, want, 1 - Math.exp(-dt / 90));
       if (Math.abs(f.lift - want) < 0.004) f.lift = want;
@@ -242,8 +242,47 @@ export function folders(box, signal) {
       top: box.offsetTop + ((box.offsetHeight - H) * i) / (N - 1),
       behavior: still.matches ? 'instant' : 'smooth',
     });
+  // On a touch screen the row can also be swiped sideways. The folders follow the finger, then one settles.
+  let drag = null,
+    swiped = false;
+  const pitch = () => F * (wide ? 0.86 : 0.74); // how far the finger moves for one folder
+  desk.addEventListener(
+    'pointerdown',
+    (e) => {
+      swiped = false;
+      if (e.pointerType === 'touch' && e.isPrimary)
+        drag = { x: e.clientX, from: scrollY, at: Math.round(raw()) };
+    },
+    { signal },
+  );
+  addEventListener(
+    'pointermove',
+    (e) => {
+      if (!drag || !e.isPrimary) return;
+      const dx = e.clientX - drag.x,
+        top = box.offsetTop,
+        room = box.offsetHeight - H;
+      if (!swiped && Math.abs(dx) < 10) return;
+      swiped = true;
+      const to = clamp(drag.from + ((dx / pitch()) * room) / (N - 1), top, top + room);
+      scrollTo({ top: to, behavior: 'instant' });
+    },
+    { signal },
+  );
+  addEventListener(
+    'pointerup',
+    (e) => {
+      if (!drag || !e.isPrimary) return;
+      const dx = e.clientX - drag.x,
+        by = Math.abs(dx) < 30 ? 0 : Math.sign(dx) * Math.max(1, Math.round(Math.abs(dx) / pitch()));
+      if (swiped) show(clamp(drag.at + by, 0, N - 1));
+      drag = null;
+    },
+    { signal },
+  );
+  addEventListener('pointercancel', () => (drag = null), { signal }); // the browser took over: an ordinary scroll
   for (const f of all) {
-    f.e.addEventListener('click', () => show(f.i), { signal });
+    f.e.addEventListener('click', () => swiped || show(f.i), { signal });
     f.e.addEventListener(
       'pointerenter',
       (e) => {
