@@ -1,0 +1,107 @@
+/* LOGO STORY. Forty-two sheets land on the stack while the reader scrolls; the logo is what is left. */
+.story {
+  --w: 0;
+  position: relative;
+  height: 340vh;
+  background: var(--deep);
+} /* --w: how white the page has turned. The height sets how fast the days go by */
+.story .pin {
+  background: color-mix(in srgb, #fff calc(var(--w) * 100%), var(--deep));
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.story svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.story .a {
+  fill: color-mix(in srgb, #fff calc(var(--w) * 100%), var(--deep));
+  stroke: color-mix(in srgb, #fff calc(var(--w) * 100%), var(--deep));
+}
+.tell {
+  color: color-mix(in srgb, #f0c30f calc(var(--w) * 100%), var(--ink));
+  position: absolute;
+  left: max(6vw, 20px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36vw;
+}
+.day {
+  --d: 1.04em;
+  margin: 0 0 0 -0.04em;
+  display: flex;
+  font-size: clamp(68px, 8.6vw, 148px);
+  line-height: var(--d);
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+.day .roll {
+  height: var(--d);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  -webkit-mask: linear-gradient(transparent, #000 14% 86%, transparent);
+  mask: linear-gradient(transparent, #000 14% 86%, transparent);
+}
+.day .roll:nth-of-type(1) {
+  margin-left: 0.2em;
+}
+.day .roll > span {
+  display: block;
+  will-change: transform;
+}
+.day i {
+  display: block;
+  font-style: normal;
+  height: var(--d);
+  min-width: 0.56em;
+  text-align: center;
+}
+.tell h2 {
+  margin: clamp(10px, 2vh, 24px) 0 0;
+  display: grid;
+  font-size: clamp(28px, 3.1vw, 54px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+.tell h2 span {
+  grid-area: 1/1;
+  opacity: 0;
+  transform: translateY(0.3em);
+  transition:
+    opacity 0.1s,
+    transform 0s 0.1s;
+  text-wrap: balance;
+}
+.tell h2 .on {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.25s 0.08s,
+    transform 0.4s 0.08s cubic-bezier(0.2, 0.9, 0.25, 1.25);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tell h2 span {
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .tell {
+    width: auto;
+    right: 20px;
+    top: auto;
+    bottom: 120px;
+    transform: none;
+  }
+}
+
+.day,
+.tell h2 {
+  font-family: 'Google Sans Flex Display', 'Google Sans Flex', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 600;
+}

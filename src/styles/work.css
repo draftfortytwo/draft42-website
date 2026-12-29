@@ -1,0 +1,148 @@
+/* WORK. A row of folders in isometric view, running from the top left down to the lower right. */
+.work {
+  position: relative;
+  height: 560vh;
+  background: #fff;
+}
+.desk {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.desk h2 {
+  position: absolute;
+  z-index: 3;
+  left: max(6vw, 20px);
+  top: clamp(28px, 6vh, 60px);
+  margin: 0;
+  font-size: clamp(24px, 2.5vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.desk h2,
+.notes h3 {
+  font-family: 'Google Sans Flex Display', 'Google Sans Flex', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 600;
+}
+.row {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  isolation: isolate;
+}
+.folder {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--f);
+  height: calc(var(--f) * 0.74);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+.folder canvas {
+  position: absolute;
+  inset: auto;
+  display: block;
+  opacity: 1;
+  will-change: transform;
+  pointer-events: none;
+}
+.folder canvas:last-child,
+.folder.shut canvas {
+  display: none;
+}
+.folder.shut canvas:last-child {
+  display: block;
+}
+.folder:focus-visible {
+  outline: 0;
+}
+.folder:focus-visible canvas:nth-last-child(-n + 2) {
+  filter: drop-shadow(0 0 2px #17181b) drop-shadow(0 0 2px #17181b);
+}
+.logos {
+  position: absolute;
+  z-index: 3;
+  right: max(6vw, 20px);
+  top: clamp(28px, 6vh, 60px);
+  width: clamp(150px, 19vw, 270px);
+  height: clamp(80px, 17vh, 150px);
+}
+/* Every logo gets about the same area, whatever its shape. */
+.logos img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: auto;
+  width: min(100%, calc(100% * 0.62 * sqrt(var(--q) / 1.5)));
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.3s,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.notes {
+  position: absolute;
+  z-index: 3;
+  left: max(6vw, 20px);
+  bottom: clamp(36px, 8vh, 84px);
+  width: min(27vw, 380px);
+  display: grid;
+  align-items: end;
+}
+.notes > div {
+  grid-area: 1/1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.3s,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0.3s;
+}
+.notes h3 {
+  margin: 0;
+  font-size: clamp(24px, 2.3vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+.notes p {
+  margin: 10px 0 0;
+  font-weight: 400;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.45;
+}
+:is(.logos img, .notes > div):not(.on) {
+  transition-duration: 0.1s, 0s, 0.1s;
+} /* the old one is gone before the new one arrives */
+:is(.logos img, .notes > div).on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0.1s;
+}
+@media (max-width: 760px) {
+  .logos {
+    top: 84px;
+    height: 80px;
+  }
+  .notes {
+    width: auto;
+    right: 20px;
+    bottom: 104px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logos img,
+  .notes > div {
+    transition: none;
+  }
+}

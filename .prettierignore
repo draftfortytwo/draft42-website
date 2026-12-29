@@ -1,0 +1,5 @@
+dist
+package-lock.json
+src/data/logo.js
+src/data/marks.js
+src/data/fileIcons.js

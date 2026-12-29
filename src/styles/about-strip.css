@@ -1,0 +1,108 @@
+/* ABOUT, the strip on the homepage. Each word starts pale and fills with ink as it scrolls up. --p is how full a word is: 1 unless the script lowers it. */
+.about {
+  position: relative;
+  overflow: clip;
+  background: var(--deep);
+  min-height: 92vh;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding: 14vh max(6vw, 20px) 18vh;
+}
+.about > * {
+  position: relative;
+}
+.about .line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #e7aa2b;
+  stroke-linecap: round;
+}
+.say {
+  margin: 0;
+  max-width: 12em;
+  font-weight: 600;
+  font-size: clamp(35px, 4.7vw, 76px);
+  line-height: 1.1;
+  letter-spacing: 0.006em;
+}
+.say b {
+  display: block;
+  font-weight: inherit;
+  text-wrap: balance;
+}
+.say span {
+  --p: 1;
+  position: relative;
+  display: inline-block;
+  color: #17181b38;
+} /* the pale tint; the full ink sweeps over it */
+.say span::after {
+  content: attr(data-w);
+  content: attr(data-w) / '';
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  clip-path: inset(-0.1em calc(100.5% - var(--p) * 103%) -0.2em -0.03em);
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 60px;
+  padding: 0 11px 0 28px;
+  margin-top: clamp(36px, 5vw, 64px);
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 18px;
+  text-decoration: none;
+}
+.more .go {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+} /* the ring sits evenly inside the button's round end */
+.more svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--deep);
+}
+.more .ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--deep);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.03;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.more:is(:hover, :focus-visible, .on) .ring {
+  stroke-dashoffset: 0;
+}
+.more:focus-visible {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .more {
+    margin-top: 210px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .more .ring {
+    transition: none;
+  }
+}

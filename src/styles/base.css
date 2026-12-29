@@ -1,0 +1,62 @@
+/* Google Sans Flex (SIL Open Font License). The Display cut is drawn for large sizes. */
+@font-face {
+  font-family: 'Google Sans Flex';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/google-sans-flex-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Google Sans Flex';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/google-sans-flex-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Google Sans Flex Display';
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/google-sans-flex-display-600.woff2') format('woff2');
+}
+:root {
+  color-scheme: light;
+  --deep: #eed240;
+  --pale: #eed240;
+  --ink: #17181b;
+  /* Largest share of the screen's width and height the logo may take. The glass reads these too. */
+  --logo-w: 48;
+  --logo-h: 39.6;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--deep);
+  color: var(--ink);
+  font:
+    17px/1.55 'Google Sans Flex',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[hidden] {
+  display: none !important;
+}

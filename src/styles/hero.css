@@ -1,0 +1,105 @@
+/* The hero's height is the length of the scroll sequence. */
+.hero {
+  height: 360vh;
+  position: relative;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background: var(--deep);
+  container-type: size;
+}
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+}
+/* Opening: the outline draws itself while the page loads, then the script fills it with glass. */
+.logo {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  z-index: 1;
+  width: min(var(--logo-w) * 1cqw, var(--logo-h) * 1.6449cqh);
+  overflow: visible;
+  fill: #fff0;
+  stroke: #17181b;
+  stroke-width: 2.7;
+}
+.logo path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  animation: draw 1.5s cubic-bezier(0.65, 0, 0.2, 1) forwards;
+  animation-delay: calc(0.15s + var(--i) * 0.14s);
+}
+.logo .ink path {
+  stroke-width: 1.8;
+  animation-duration: 0.75s;
+  animation-delay: calc(0.75s + var(--i) * 0.1s);
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (max-aspect-ratio: 1) {
+  .logo {
+    stroke-width: 4.4;
+  }
+  .logo .ink path {
+    stroke-width: 3.4;
+  }
+}
+/* Without WebGL the outline fills with plain translucent white instead. */
+.flat {
+  background: var(--deep) radial-gradient(#8a6a08 1.2px, transparent 1.6px) 0 0/36px 36px;
+}
+.flat .logo {
+  fill: #ffffff8c;
+  stroke: none;
+  transition: fill 1s;
+}
+.flat .ink {
+  display: none;
+}
+.flat canvas {
+  display: none;
+}
+.say,
+.tagline {
+  font-family: 'Google Sans Flex Display', 'Google Sans Flex', 'Helvetica Neue', Arial, sans-serif;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* TAGLINE. On screen it is the huge lettering in the glass shader. This copy is for screen readers, and shows
+   under the logo only where there is no WebGL. */
+.tagline {
+  position: absolute;
+  z-index: 1;
+  left: 20px;
+  right: 20px;
+  top: calc(50% + min(var(--logo-w) * 0.304cqw, var(--logo-h) * 0.5cqh) + clamp(28px, 5cqh, 52px));
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+  font-weight: 600;
+  font-size: clamp(21px, 2.1cqw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+  opacity: 0;
+}
+.flat .tagline {
+  opacity: 1;
+  transition: opacity 1s;
+}
