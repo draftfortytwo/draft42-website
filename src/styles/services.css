@@ -104,6 +104,38 @@
   transform-origin: 0 0;
 }
 
+/* The button on each card: a smaller version of the one under About. */
+.services .ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  margin-top: 20px;
+  padding: 0 16px 0 20px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.services .ask svg {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  fill: var(--deep);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.services .ask:is(:hover, :focus-visible) svg {
+  transform: translateX(4px);
+}
+.services .ask:focus-visible {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 3px;
+}
+
 /* PHONES AND TABLETS. The script adds .staged there: the empty card presses in with the scroll, then .in brings its content. */
 .services .staged li:not(.in) :is(.icon, div) {
   opacity: 0;
@@ -136,6 +168,12 @@
 }
 .services .fades .seen div {
   transition-delay: 0.12s, 0s;
+}
+
+/* A card whose button is reached with the keyboard always shows its words. */
+.services .cards li:focus-within div {
+  opacity: 1;
+  transform: none;
 }
 
 /* ICON MOTION. Phosphor fill icons, cut into their moving parts. .on: the card is held down. .act: its icon is awake. .play lasts until the motion has run its course.

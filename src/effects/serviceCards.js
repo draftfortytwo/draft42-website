@@ -141,7 +141,7 @@ export function serviceCards(box, signal) {
   document.addEventListener(
     'click',
     (e) => {
-      if (!touch) return;
+      if (!touch || e.target.closest('.services a')) return; // a tap on a card's button only follows it
       const c = e.target.closest('.services li');
       only(c && !c.classList.contains('on') ? c : null);
     },

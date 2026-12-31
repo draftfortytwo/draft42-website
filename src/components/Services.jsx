@@ -1,3 +1,4 @@
+import { ArrowRightIcon } from '@phosphor-icons/react';
 import { services } from '../data/services.js';
 import { serviceCards } from '../effects/serviceCards.js';
 import { useEffectOn } from '../hooks/useEffectOn.js';
@@ -9,13 +10,17 @@ export default function Services() {
     <section className="services" id="services" data-menu="about" aria-labelledby="services-title" ref={ref}>
       <h2 id="services-title">What we do</h2>
       <ul className="cards">
-        {services.map(({ icon, name, text }) => (
+        {services.map(({ icon, name, text, ask }) => (
           <li key={name} className={icon}>
             <i />
             <ServiceIcon name={icon} />
             <div>
               <h3>{name}</h3>
               <p>{text}</p>
+              <a className="ask" href="#contact">
+                {ask}
+                <ArrowRightIcon weight="bold" aria-hidden="true" />
+              </a>
             </div>
           </li>
         ))}
