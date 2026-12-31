@@ -9,9 +9,10 @@ import {
   PenNibIcon,
   UsersIcon,
 } from '@phosphor-icons/react';
+import bengaluru from '../assets/about/bengaluru.webp';
 import { INK_PATH, LOGO_BOX, TILES } from '../data/logo.js';
 import { projects } from '../data/projects.js';
-import { services } from '../data/services.js';
+import { team } from '../data/team.js';
 import LogoStory from './LogoStory.jsx';
 
 const VALUES = [
@@ -25,30 +26,63 @@ const VALUES = [
   { Icon: UsersIcon, name: 'Collaboration', text: 'Made with you, not just for you.' },
 ];
 
+// One step for each tile of the logo. The stack fills from the back, and the front tile carries the name.
+const STEPS = [
+  { name: 'Listen', text: 'Questions first, until we understand the story you need to tell.' },
+  { name: 'Draft', text: 'We try more than one direction, and show you the rough ones too.' },
+  { name: 'Refine', text: 'You tell us what works. We rework it with you until it feels right.' },
+  { name: 'Finish', text: 'The last details get the same care as the first idea.' },
+];
+
 export default function AboutPage({ onFrame }) {
   const title = useRef(null);
   useEffect(() => title.current.focus({ preventScroll: true }), []);
   return (
     <main className="about-page">
-      <section className="intro">
+      <section className="intro" data-dock="pale">
         <div>
           <h1 tabIndex={-1} ref={title}>
-            We exist to make good work understood.
+            We’re draft42, from Bengaluru.
           </h1>
           <p>
-            draft42 is a founder-led creative studio from Bengaluru. We take a story from first idea to
-            finished form: brand, design, film and web, for institutions, deeptech teams, startups and
-            changemakers.
+            We’re a founder-led creative studio, and we exist to make good work understood. We take a story
+            from first idea to finished form: brand, design, film and web, for institutions, deeptech teams,
+            startups and changemakers.
           </p>
         </div>
-        <svg viewBox={LOGO_BOX} role="img" aria-label="The draft42 logo">
-          {TILES.map((d) => (
-            <path key={d} d={d} />
-          ))}
-          <path className="ink" fillRule="evenodd" d={INK_PATH} />
-        </svg>
+        <img src={bengaluru} width="1200" height="1200" alt="Bengaluru" />
       </section>
       <LogoStory onFrame={onFrame} />
+      <section className="team" data-dock="pale">
+        <h2>The people behind the drafts</h2>
+        <ul>
+          {team.map(({ name, photo }) => (
+            <li key={name}>
+              <span>
+                <img src={photo} width="640" height="640" alt="" loading="lazy" />
+              </span>
+              <h3>{name}</h3>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="steps">
+        <h2>How we work</h2>
+        <ol>
+          {STEPS.map(({ name, text }, step) => (
+            <li key={name}>
+              <svg viewBox={LOGO_BOX} aria-hidden="true">
+                {TILES.map((d, tile) => (
+                  <path key={d} d={d} className={tile >= TILES.length - 1 - step ? 'done' : undefined} />
+                ))}
+                {step === STEPS.length - 1 && <path className="ink" fillRule="evenodd" d={INK_PATH} />}
+              </svg>
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
       <section className="values" data-dock="night">
         <h2>What we hold on to</h2>
         <ul>
@@ -60,21 +94,6 @@ export default function AboutPage({ onFrame }) {
             </li>
           ))}
         </ul>
-      </section>
-      <section className="domains">
-        <h2>What we do</h2>
-        <dl>
-          {services.map(({ name, text }) => (
-            <div key={name}>
-              <dt>{name}</dt>
-              <dd>{text}</dd>
-            </div>
-          ))}
-        </dl>
-        <p>
-          We work with research and universities, deeptech, startups, logistics, 0→1 founders and the food
-          industry.
-        </p>
       </section>
       <section className="trust" data-dock="pale">
         <h2>Trusted by</h2>

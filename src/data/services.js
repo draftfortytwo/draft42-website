@@ -1,4 +1,4 @@
-// What the studio does. Shown on the homepage cards and on the About page. The icons are in ServiceIcon.jsx.
+// What the studio does. Shown on the homepage cards. The icons are in ServiceIcon.jsx.
 export const services = [
   { icon: 'stamp', name: 'Brand & Identity', text: 'Positioning, identity systems, guidelines.' },
   { icon: 'book', name: 'Design & Print', text: 'Editorial, books, posters, illustration.' },

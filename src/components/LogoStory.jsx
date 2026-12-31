@@ -8,7 +8,7 @@ const LINES = [
   'We were wrong about that one.',
   'final_final_v30. Definitely final.',
   'Okay, one last tweak. Promise.',
-  'We haven’t stopped since.',
+  'We craft with care, and we haven’t stopped since.',
 ];
 
 export default function LogoStory({ onFrame }) {
