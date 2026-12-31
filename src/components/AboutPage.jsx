@@ -42,12 +42,12 @@ export default function AboutPage({ onFrame }) {
       <section className="intro" data-dock="pale">
         <div>
           <h1 tabIndex={-1} ref={title}>
-            We’re draft fortytwo.
+            We’re draft&nbsp;42.
           </h1>
           <p>
-            We’re a founder-led creative studio from Bengaluru, and we exist to make good work understood. We
-            take a story from first idea to finished form: brand, design, film and web, for institutions,
-            deeptech teams, startups and changemakers.
+            We’re a creative studio from Bengaluru, and we exist to make good work understood. We take a story
+            from first idea to finished form: brand, design, film and web, for institutions, deeptech teams,
+            startups and changemakers.
           </p>
         </div>
         <img
