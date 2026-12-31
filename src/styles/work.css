@@ -84,11 +84,6 @@
   top: 0;
   height: auto;
   width: min(100%, calc(100% * 0.62 * sqrt(var(--q) / 1.5)));
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 0.3s,
-    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .notes {
   position: absolute;
@@ -97,17 +92,19 @@
   bottom: clamp(36px, 8vh, 84px);
   width: min(27vw, 380px);
   display: grid;
-  align-items: end;
+  align-items: start; /* every name sits at the same height, however long its text */
 }
 .notes > div {
   grid-area: 1/1;
+}
+/* From one company to the next, the old logo and words fade out, then the new ones fade in. Nothing moves. */
+.logos img,
+.notes > div {
   opacity: 0;
   visibility: hidden;
-  transform: translateY(12px);
   transition:
-    opacity 0.3s,
-    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
-    visibility 0.3s;
+    opacity 0.2s ease,
+    visibility 0s 0.2s;
 }
 .notes h3 {
   margin: 0;
@@ -121,14 +118,12 @@
   font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.45;
 }
-:is(.logos img, .notes > div):not(.on) {
-  transition-duration: 0.1s, 0s, 0.1s;
-} /* the old one is gone before the new one arrives */
 :is(.logos img, .notes > div).on {
   opacity: 1;
   visibility: visible;
-  transform: none;
-  transition-delay: 0.1s;
+  transition:
+    opacity 0.35s 0.2s ease,
+    visibility 0s 0.2s;
 }
 @media (max-width: 760px) {
   .logos {
@@ -155,8 +150,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .logos img,
-  .notes > div {
+  :is(.logos img, .notes > div),
+  :is(.logos img, .notes > div).on {
     transition: none;
   }
 }
