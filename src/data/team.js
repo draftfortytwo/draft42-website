@@ -6,7 +6,7 @@ import siddhartha from '../assets/team/siddhartha.webp';
 
 export const team = [
   { name: 'Shashank', photo: shashank },
-  { name: 'Sharan', photo: sharan },
   { name: 'Dhanush', photo: dhanush },
   { name: 'Siddhartha', photo: siddhartha },
+  { name: 'Sharan', photo: sharan },
 ];
