@@ -18,6 +18,7 @@ npm run format   # tidy the code
 | To change                                                   | Edit                                 |
 | ----------------------------------------------------------- | ------------------------------------ |
 | Projects: names, descriptions, logos, the pieces in folders | `src/data/projects.js`               |
+| Services: names and descriptions                            | `src/data/services.js`               |
 | Words in a section                                          | its file in `src/components/`        |
 | The day marks in the logo story                             | `src/data/marks.js`                  |
 | How the glass logo feels                                    | `TUNE` in `src/effects/heroGlass.js` |
@@ -27,7 +28,7 @@ npm run format   # tidy the code
 the page directly rather than through React state, because they change something on every frame. `src/shaders`
 holds the glass, the paper and the amber line.
 
-The About page opens at `#about-draft42`. Add `?line=7` to the address to repeat the same path of the amber line.
+The About page opens at `#about-draft42`, and holds the 42 days logo story. Add `?line=7` to the address to repeat the same path of the amber line.
 
 ## House rules
 

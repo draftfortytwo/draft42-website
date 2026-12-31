@@ -14,7 +14,7 @@ const LINES = [
 export default function LogoStory({ onFrame }) {
   const ref = useEffectOn(logoStory, { onFrame });
   return (
-    <section className="story" id="story" data-menu="about" aria-label="The story behind our logo" ref={ref}>
+    <section className="story" id="story" aria-label="The story behind our logo" ref={ref}>
       <div className="pin">
         <svg aria-hidden="true">
           <path

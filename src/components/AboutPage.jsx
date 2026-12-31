@@ -11,6 +11,8 @@ import {
 } from '@phosphor-icons/react';
 import { INK_PATH, LOGO_BOX, TILES } from '../data/logo.js';
 import { projects } from '../data/projects.js';
+import { services } from '../data/services.js';
+import LogoStory from './LogoStory.jsx';
 
 const VALUES = [
   { Icon: HeartIcon, name: 'Human first', text: 'People think; AI powers the process.' },
@@ -23,16 +25,7 @@ const VALUES = [
   { Icon: UsersIcon, name: 'Collaboration', text: 'Made with you, not just for you.' },
 ];
 
-const SERVICES = [
-  ['Brand & Identity', 'Positioning, identity systems, guidelines.'],
-  ['Design & Print', 'Editorial, books, posters, illustration.'],
-  ['Film & Motion', 'Brand films, explainers, kinetic type.'],
-  ['Web & Digital', 'Websites, product UI, design systems.'],
-  ['Campaigns & Comms', 'Awareness, social, institutional comms.'],
-  ['Launch Kits', 'Identity, site and pitch for 0→1 founders.'],
-];
-
-export default function AboutPage() {
+export default function AboutPage({ onFrame }) {
   const title = useRef(null);
   useEffect(() => title.current.focus({ preventScroll: true }), []);
   return (
@@ -55,6 +48,7 @@ export default function AboutPage() {
           <path className="ink" fillRule="evenodd" d={INK_PATH} />
         </svg>
       </section>
+      <LogoStory onFrame={onFrame} />
       <section className="values" data-dock="night">
         <h2>What we hold on to</h2>
         <ul>
@@ -70,7 +64,7 @@ export default function AboutPage() {
       <section className="domains">
         <h2>What we do</h2>
         <dl>
-          {SERVICES.map(([name, text]) => (
+          {services.map(({ name, text }) => (
             <div key={name}>
               <dt>{name}</dt>
               <dd>{text}</dd>

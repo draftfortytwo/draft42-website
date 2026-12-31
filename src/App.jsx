@@ -4,7 +4,7 @@ import AboutStrip from './components/AboutStrip.jsx';
 import Contact from './components/Contact.jsx';
 import Dock from './components/Dock.jsx';
 import Hero from './components/Hero.jsx';
-import LogoStory from './components/LogoStory.jsx';
+import Services from './components/Services.jsx';
 import Work from './components/Work.jsx';
 import { useCurrentSection } from './hooks/useCurrentSection.js';
 import { useDockTone } from './hooks/useDockTone.js';
@@ -47,11 +47,11 @@ export default function App() {
       <main hidden={onAboutPage}>
         <Hero />
         <AboutStrip onOpen={leaveHome} />
-        <LogoStory onFrame={updateTone} />
+        <Services />
         <Work />
         <Contact />
       </main>
-      {onAboutPage && <AboutPage />}
+      {onAboutPage && <AboutPage onFrame={updateTone} />}
       <Dock current={onAboutPage ? 'about' : section} tone={tone} />
     </>
   );

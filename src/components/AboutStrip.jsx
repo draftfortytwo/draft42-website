@@ -23,7 +23,6 @@ export default function AboutStrip({ onOpen }) {
     <section className="about" id="about" data-menu="about" aria-label="About draft42" ref={ref}>
       <svg className="line" aria-hidden="true">
         <path pathLength="1" />
-        <path pathLength="1" />
       </svg>
       <h2 className="say">
         <b>{words(SENTENCES[0])}</b> <b>{words(SENTENCES[1])}</b>

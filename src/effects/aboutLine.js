@@ -2,7 +2,7 @@
 export function aboutLine(box, signal) {
   const say = box.querySelector('.say'),
     more = box.querySelector('.more');
-  const [line, exit] = box.querySelectorAll('.line path'),
+  const line = box.querySelector('.line path'),
     still = matchMedia('(prefers-reduced-motion:reduce)');
   const words = [...say.querySelectorAll('span')],
     clamp = (x) => Math.min(1, Math.max(0, x));
@@ -19,8 +19,7 @@ export function aboutLine(box, signal) {
       y0 = more.offsetTop + more.offsetHeight / 2;
     const s = 0.05 * Math.min(1, Math.max(0.56, W / innerHeight / 1.45)) * innerHeight; // as thick as the line in the hero
     line.parentNode.style.strokeWidth = s;
-    line.style.strokeDasharray = exit.style.strokeDasharray = '1 2';
-    exit.setAttribute('d', `M${more.offsetLeft + 30} ${y0}L${-s} ${y0}`); // out of the far side of the button and off the page
+    line.style.strokeDasharray = '1 2';
     if (wide) {
       const x = (u) => x0 + (W - x0) * u,
         y = (v) => y0 * v;
@@ -54,9 +53,6 @@ export function aboutLine(box, signal) {
     );
     line.style.strokeDashoffset = 1 - seen;
     line.style.opacity = seen > 0 ? 1 : 0;
-    const off = still.matches ? 1 : clamp((scrollY - top - vh * 0.05) / (vh * 0.25));
-    exit.style.strokeDashoffset = 1 - off;
-    exit.style.opacity = off > 0 ? 1 : 0;
     more.classList.toggle('on', seen > 0.97); // the line has reached the button
   };
   const sized = new ResizeObserver(lay);

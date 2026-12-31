@@ -7,7 +7,7 @@
   font-weight: 400;
   font-size: clamp(17px, 1.3vw, 20px);
 }
-.about-page > * {
+.about-page > :not(.story) {
   padding: clamp(72px, 13vh, 150px) max(6vw, 20px);
 }
 .about-page :is(h1, h2, h3, p, ul, dl, dd) {
