@@ -26,6 +26,11 @@
   --logo-w: 48;
   --logo-h: 39.6;
 }
+@media (max-width: 760px) {
+  :root {
+    --logo-w: 60;
+  }
+}
 * {
   box-sizing: border-box;
   min-width: 0;

@@ -39,9 +39,15 @@ export function heroGlass(hero, signal) {
       stage.classList.add('flat');
     });
 
-  const css = getComputedStyle(document.documentElement),
-    LOGO_W = css.getPropertyValue('--logo-w') / 100,
+  // The logo's size comes from the styles, and is larger on phones.
+  const css = getComputedStyle(document.documentElement);
+  let LOGO_W, LOGO_H;
+  const readSize = () => {
+    LOGO_W = css.getPropertyValue('--logo-w') / 100;
     LOGO_H = css.getPropertyValue('--logo-h') / 100;
+  };
+  readSize();
+  addEventListener('resize', readSize, { signal });
 
   /* The lettering as a signed distance field: for each texel, how far it is from the outline.
    It covers the square INK (in logo units) that holds the word. */

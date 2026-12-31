@@ -6,6 +6,8 @@ export function folders(box, signal) {
   const desk = box.firstElementChild,
     row = box.querySelector('.row'),
     still = matchMedia('(prefers-reduced-motion:reduce)');
+  const logoBox = box.querySelector('.logos'),
+    noteBox = box.querySelector('.notes');
   const logos = [...box.querySelectorAll('.logos img')],
     notes = [...box.querySelectorAll('.notes>div')],
     N = logos.length;
@@ -156,6 +158,7 @@ export function folders(box, signal) {
   let W = 0,
     H = 0,
     F = 0,
+    mid = 0,
     wide = true,
     p = 0,
     rest = 0,
@@ -181,7 +184,7 @@ export function folders(box, signal) {
     const come = smooth(1 - b.top / (H * 0.8)),
       open0 = smooth((come - 0.55) / 0.45),
       cx = W * (wide ? 0.52 : 0.5),
-      cy = H * (wide ? 0.6 : 0.555),
+      cy = mid,
       slope = wide ? 0.36 : 0; // on phones the row is level and runs from left to right
     let busy = p !== goal || !idle;
     for (const f of all) {
@@ -325,7 +328,18 @@ export function folders(box, signal) {
     H = desk.clientHeight;
     if (!W) return;
     wide = W > 760;
-    F = wide ? Math.min(W * 0.33, H * 0.54) : Math.min(W * 0.58, H * 0.31);
+    if (wide) {
+      F = Math.min(W * 0.33, H * 0.54);
+      mid = H * 0.6;
+    } else {
+      // On phones the open folder fits between the logo and the words. It reaches UP and DOWN from its middle, in folder widths.
+      const UP = 0.81,
+        DOWN = 0.47,
+        top = logoBox.offsetTop + logoBox.offsetHeight,
+        end = noteBox.offsetTop - 14;
+      F = Math.min(W * 0.58, H * 0.31, Math.max(120, (end - top) / (UP + DOWN)));
+      mid = end - DOWN * F - Math.max(0, end - top - F * (UP + DOWN)) * 0.4;
+    }
     row.style.setProperty('--f', F + 'px');
     clearTimeout(later);
     later = setTimeout(paint, painted ? 120 : 0);
@@ -333,6 +347,7 @@ export function folders(box, signal) {
     go();
   });
   sized.observe(desk);
+  sized.observe(noteBox); // its height changes when the typeface arrives
   signal.addEventListener('abort', () => {
     cancelAnimationFrame(q);
     clearTimeout(later);

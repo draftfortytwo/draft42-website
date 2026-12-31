@@ -138,7 +138,20 @@
   .notes {
     width: auto;
     right: 20px;
-    bottom: 104px;
+    bottom: calc(max(20px, env(safe-area-inset-bottom)) + 80px); /* just above the dock */
+  }
+}
+/* Short phones, and phones with the browser's bars showing. */
+@media (max-width: 760px) and (max-height: 620px) {
+  .logos {
+    top: 68px;
+    width: 116px;
+    height: 58px;
+  }
+  .notes p {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.4;
   }
 }
 @media (prefers-reduced-motion: reduce) {
