@@ -50,7 +50,12 @@ export default function AboutPage({ onFrame }) {
             deeptech teams, startups and changemakers.
           </p>
         </div>
-        <img src={bengaluru} width="422" height="750" alt="A Bengaluru street under a canopy of trees" />
+        <img
+          src={bengaluru}
+          width="1200"
+          height="1800"
+          alt="A green city bus on a Bengaluru road lined with trees in pink bloom"
+        />
       </section>
       <LogoStory onFrame={onFrame} />
       <section className="team" data-dock="pale">

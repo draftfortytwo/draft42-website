@@ -42,7 +42,7 @@
   width: 100%;
   height: min(72vh, 760px);
   object-fit: cover;
-  object-position: 50% 85%; /* keeps the street in view under the trees */
+  object-position: 50% 70%; /* keeps the street in view under the trees */
   border-radius: clamp(28px, 2.8vw, 44px);
 }
 .about-page h2 {
@@ -174,7 +174,7 @@
   }
   .intro img {
     height: auto;
-    aspect-ratio: 4/3;
+    aspect-ratio: 1;
   }
   .values ul,
   .team ul,
