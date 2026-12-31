@@ -35,7 +35,9 @@ export function serviceCards(box, signal) {
   // Waves and smoke run for a moment; the logo stays in the browser. Once in, a card stays in, and resets only when it leaves the bottom of the screen.
   const small = matchMedia('(hover:none),(max-width:760px)');
   let staged = false;
-  const start = () => (staged ? 0.56 : 0.96); // where a card's top edge is when it starts to press in: mid-screen on phones, near the bottom on desktop
+  // Where a card's top edge is when it starts to press in, as a share of the screen height. Phones: mid-screen.
+  // Desktop: near the bottom, but not before the section fills 40% of the screen. below is how far the card sits under the section's top.
+  const start = (below) => (staged ? 0.56 : Math.min(0.96, 1 - 0.4 + below));
   const arrive = (c) => {
     if (c.classList.contains('in')) return;
     c.classList.add('in');
@@ -69,12 +71,13 @@ export function serviceCards(box, signal) {
     frame = 0;
     if (!box.offsetHeight) return; // the About page is open
     const tops = cards.map((c) => c.getBoundingClientRect().top / innerHeight); // where each card's top edge is: 0 is the top of the screen, 1 the bottom
+    const top = box.getBoundingClientRect().top / innerHeight;
     cards.forEach((c, i) => {
       if (staged && tops[i] > 1) leave(c);
       const p =
         still.matches || c.classList.contains('in')
           ? 1
-          : clamp((start() - tops[i] - columns[i] * 0.09) / (staged ? 0.16 : 0.2));
+          : clamp((start(tops[i] - top) - tops[i] - columns[i] * 0.09) / (staged ? 0.16 : 0.2));
       if (p !== depth[i]) {
         depth[i] = p;
         c.style.setProperty('--a', clamp(p * 2).toFixed(3));
