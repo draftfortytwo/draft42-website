@@ -121,6 +121,23 @@
     transform 0.55s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* DESKTOP. The script adds .fades there: a card's icon and words fade in once its box has started to press in. */
+.services .fades :is(.icon, div) {
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.services .fades .seen :is(.icon, div) {
+  opacity: 1;
+  transition:
+    opacity 0.7s,
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.services .fades .seen div {
+  transition-delay: 0.12s, 0s;
+}
+
 /* ICON MOTION. Phosphor fill icons, cut into their moving parts. .on: the card is held down. .act: its icon is awake. .play lasts until the motion has run its course.
    Stamp, book and slate play once each time. Waves and smoke keep coming while the card is held. All numbers are in the icon's own 256 grid. */
 .services svg {

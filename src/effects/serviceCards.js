@@ -55,6 +55,7 @@ export function serviceCards(box, signal) {
   const stage = () => {
     staged = small.matches && !still.matches;
     list.classList.toggle('staged', staged);
+    list.classList.toggle('fades', !staged && !still.matches);
     if (!staged) cards.forEach((c) => c.classList.remove('in'));
     press();
   };
@@ -84,6 +85,9 @@ export function serviceCards(box, signal) {
         c.style.setProperty('--b', clamp(p * 1.4 - 0.4).toFixed(3));
       }
       if (staged && p === 1) arrive(c);
+      // Desktop: the icon and words fade in once the box has started to show, and out again when it is gone.
+      if (p >= 0.2) c.classList.add('seen');
+      else if (p === 0) c.classList.remove('seen');
     });
   };
   const depth = [];
