@@ -41,6 +41,9 @@ export default function App() {
     left.current = scrollY;
   }, []);
 
+  // Already on the About page, its menu button goes back to the top.
+  const toAboutPage = () => (onAboutPage ? scrollTo({ top: 0 }) : leaveHome());
+
   return (
     <>
       {/* The homepage stays mounted behind the About page, so the glass doesn't have to be built again. */}
@@ -52,7 +55,7 @@ export default function App() {
         <Contact />
       </main>
       {onAboutPage && <AboutPage onFrame={updateTone} />}
-      <Dock current={onAboutPage ? 'about' : section} tone={tone} />
+      <Dock current={onAboutPage ? 'about' : section} tone={tone} onAbout={toAboutPage} />
     </>
   );
 }
