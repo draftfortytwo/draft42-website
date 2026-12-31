@@ -42,15 +42,15 @@ export default function AboutPage({ onFrame }) {
       <section className="intro" data-dock="pale">
         <div>
           <h1 tabIndex={-1} ref={title}>
-            We’re draft42, from Bengaluru.
+            We’re draft fortytwo.
           </h1>
           <p>
-            We’re a founder-led creative studio, and we exist to make good work understood. We take a story
-            from first idea to finished form: brand, design, film and web, for institutions, deeptech teams,
-            startups and changemakers.
+            We’re a founder-led creative studio from Bengaluru, and we exist to make good work understood. We
+            take a story from first idea to finished form: brand, design, film and web, for institutions,
+            deeptech teams, startups and changemakers.
           </p>
         </div>
-        <img src={bengaluru} width="1200" height="1200" alt="Bengaluru" />
+        <img src={bengaluru} width="422" height="750" alt="A Bengaluru street under a canopy of trees" />
       </section>
       <LogoStory onFrame={onFrame} />
       <section className="team" data-dock="pale">
