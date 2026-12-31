@@ -41,7 +41,8 @@ export function serviceCards(box, signal) {
   const arrive = (c) => {
     if (c.classList.contains('in')) return;
     c.classList.add('in');
-    later(c, 300, () => {
+    later(c, 850, () => {
+      // once the icon has faded in
       wake(c);
       if (loops(c)) later(c, 2800, () => rest(c));
     });
@@ -85,8 +86,8 @@ export function serviceCards(box, signal) {
         c.style.setProperty('--b', clamp(p * 1.4 - 0.4).toFixed(3));
       }
       if (staged && p === 1) arrive(c);
-      // Desktop: the icon and words fade in once the box has started to show, and out again when it is gone.
-      if (p >= 0.2) c.classList.add('seen');
+      // Desktop: the icon and words fade in once the box can be clearly seen, and out again when it is gone.
+      if (p >= 0.45) c.classList.add('seen');
       else if (p === 0) c.classList.remove('seen');
     });
   };

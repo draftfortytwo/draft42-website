@@ -13,6 +13,8 @@ import bengaluru from '../assets/about/bengaluru.webp';
 import { INK_PATH, LOGO_BOX, TILES } from '../data/logo.js';
 import { projects } from '../data/projects.js';
 import { team } from '../data/team.js';
+import { valueCards } from '../effects/valueCards.js';
+import { useEffectOn } from '../hooks/useEffectOn.js';
 import LogoStory from './LogoStory.jsx';
 
 const VALUES = [
@@ -36,6 +38,7 @@ const STEPS = [
 
 export default function AboutPage({ onFrame }) {
   const title = useRef(null);
+  const values = useEffectOn(valueCards);
   useEffect(() => title.current.focus({ preventScroll: true }), []);
   return (
     <main className="about-page">
@@ -58,7 +61,7 @@ export default function AboutPage({ onFrame }) {
         />
       </section>
       <LogoStory onFrame={onFrame} />
-      <section className="values" data-dock="night">
+      <section className="values" data-dock="night" ref={values}>
         <h2>What we hold on to</h2>
         <ul>
           {VALUES.map(({ Icon, name, text }) => (
@@ -71,7 +74,7 @@ export default function AboutPage({ onFrame }) {
         </ul>
       </section>
       <section className="team" data-dock="pale">
-        <h2>The people behind the drafts</h2>
+        <h2>The people behind</h2>
         <ul>
           {team.map(({ name, photo }) => (
             <li key={name}>

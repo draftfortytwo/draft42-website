@@ -161,6 +161,36 @@
     transition-delay: 0.12s;
   }
 }
+/* Phones and tablets: boxes that press in with the scroll, like the services cards. The script moves --a and --b. */
+@media (hover: none), (max-width: 760px) {
+  .values ul {
+    gap: 18px;
+  }
+  .values li {
+    min-height: 196px;
+    padding: 26px 24px;
+  }
+  .values li::before,
+  .values li::after {
+    inset: 0;
+    transition: none !important;
+  }
+  .values li::before {
+    opacity: var(--a, 1) !important;
+  }
+  .values li::after {
+    opacity: var(--b, 1) !important;
+  }
+  .values .staged li:not(.in) > * {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .values .staged .in > * {
+    transition:
+      opacity 0.9s cubic-bezier(0.4, 0, 0.3, 1),
+      transform 0.9s cubic-bezier(0.3, 0, 0.2, 1);
+  }
+}
 .values svg {
   width: 40px;
   height: 40px;
@@ -226,6 +256,7 @@
   }
 }
 @media (max-width: 600px) {
+  .values ul,
   .steps ol {
     grid-template-columns: minmax(0, 1fr);
   }

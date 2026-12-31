@@ -139,37 +139,36 @@
 /* PHONES AND TABLETS. The script adds .staged there: the empty card presses in with the scroll, then .in brings its content. */
 .services .staged li:not(.in) :is(.icon, div, .go) {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(10px);
   transition: none;
 }
-.services .staged li.in .icon {
+.services .staged li.in :is(.icon, div, .go) {
   transition:
-    opacity 0.35s,
-    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.services .staged li.in :is(div, .go) {
-  transition:
-    opacity 0.4s 0.12s,
-    transform 0.55s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.9s var(--wait, 0s) cubic-bezier(0.4, 0, 0.3, 1),
+    transform 0.9s var(--wait, 0s) cubic-bezier(0.3, 0, 0.2, 1),
     background-color 0.25s;
 }
 
-/* DESKTOP. The script adds .fades there: a card's icon and words fade in once its box has started to press in. */
+/* DESKTOP. The script adds .fades there: a card's icon, words and chevron fade in once its box can be clearly seen. */
 .services .fades :is(.icon, div, .go) {
   opacity: 0;
   transition:
-    opacity 0.3s,
+    opacity 0.6s cubic-bezier(0.4, 0, 0.3, 1),
     transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .services .fades .seen :is(.icon, div, .go) {
   opacity: 1;
   transition:
-    opacity 0.7s,
+    opacity 1.2s var(--wait, 0s) cubic-bezier(0.4, 0, 0.3, 1),
     transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
     background-color 0.25s;
 }
-.services .fades .seen :is(div, .go) {
-  transition-delay: 0.12s, 0s, 0s;
+/* The icon leads, the words follow, the chevron comes last. */
+.services li div {
+  --wait: 0.12s;
+}
+.services .go {
+  --wait: 0.24s;
 }
 
 /* A card whose button is reached with the keyboard always shows its content. */
