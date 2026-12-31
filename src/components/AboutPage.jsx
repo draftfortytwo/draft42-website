@@ -58,6 +58,18 @@ export default function AboutPage({ onFrame }) {
         />
       </section>
       <LogoStory onFrame={onFrame} />
+      <section className="values" data-dock="night">
+        <h2>What we hold on to</h2>
+        <ul>
+          {VALUES.map(({ Icon, name, text }) => (
+            <li key={name}>
+              <Icon weight="fill" aria-hidden="true" />
+              <h3>{name}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
       <section className="team" data-dock="pale">
         <h2>The people behind the drafts</h2>
         <ul>
@@ -87,18 +99,6 @@ export default function AboutPage({ onFrame }) {
             </li>
           ))}
         </ol>
-      </section>
-      <section className="values" data-dock="night">
-        <h2>What we hold on to</h2>
-        <ul>
-          {VALUES.map(({ Icon, name, text }) => (
-            <li key={name}>
-              <Icon weight="fill" aria-hidden="true" />
-              <h3>{name}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ul>
       </section>
       <section className="trust" data-dock="pale">
         <h2>Trusted by</h2>

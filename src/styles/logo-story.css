@@ -2,7 +2,7 @@
 .story {
   --w: 0;
   position: relative;
-  height: 340vh;
+  height: 220vh;
   background: var(--deep);
 } /* --w: how white the page has turned. The height sets how fast the days go by */
 .story .pin {
