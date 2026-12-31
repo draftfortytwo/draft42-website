@@ -42,7 +42,7 @@ export default function AboutPage({ onFrame }) {
       <section className="intro" data-dock="pale">
         <div>
           <h1 tabIndex={-1} ref={title}>
-            We’re draft42.
+            We’re <span>draft42</span>.
           </h1>
           <p>
             We’re a creative studio from Bengaluru, and we exist to make good work understood. We take a story

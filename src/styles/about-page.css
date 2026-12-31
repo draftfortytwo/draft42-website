@@ -31,6 +31,10 @@
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
+/* The deeper yellow of the Day 42 text, which reads better on white than the page yellow. */
+.intro h1 span {
+  color: #f0c30f;
+}
 .intro p {
   margin-top: 32px !important;
   font-size: clamp(19px, 1.65vw, 26px);
