@@ -18,13 +18,14 @@ export function valueCards(box, signal) {
     cards.forEach((c, i) => {
       if (tops[i] > 1) c.classList.remove('in'); // once in, a card stays in until it leaves the bottom of the screen
       const p = c.classList.contains('in') ? 1 : clamp((0.56 - tops[i] - columns[i] * 0.09) / 0.16);
-      c.style.setProperty('--a', clamp(p * 2).toFixed(3));
-      c.style.setProperty('--b', clamp(p * 1.4 - 0.4).toFixed(3));
+      const shown = still.matches ? 1 : p; // with reduced motion the boxes are always there, and only their content fades in
+      c.style.setProperty('--a', clamp(shown * 2).toFixed(3));
+      c.style.setProperty('--b', clamp(shown * 1.4 - 0.4).toFixed(3));
       if (p === 1) c.classList.add('in');
     });
   };
   const stage = () => {
-    staged = small.matches && !still.matches;
+    staged = small.matches;
     list.classList.toggle('staged', staged);
     const left = [...new Set(cards.map((c) => c.offsetLeft))].sort((a, b) => a - b);
     columns = cards.map((c) => left.indexOf(c.offsetLeft));

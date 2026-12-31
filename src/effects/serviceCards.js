@@ -41,6 +41,7 @@ export function serviceCards(box, signal) {
   const arrive = (c) => {
     if (c.classList.contains('in')) return;
     c.classList.add('in');
+    if (still.matches) return; // only the fade
     later(c, 850, () => {
       // once the icon has faded in
       wake(c);
@@ -54,9 +55,9 @@ export function serviceCards(box, signal) {
     }
   };
   const stage = () => {
-    staged = small.matches && !still.matches;
+    staged = small.matches;
     list.classList.toggle('staged', staged);
-    list.classList.toggle('fades', !staged && !still.matches);
+    list.classList.toggle('fades', !staged);
     if (!staged) cards.forEach((c) => c.classList.remove('in'));
     press();
   };
@@ -76,14 +77,14 @@ export function serviceCards(box, signal) {
     const top = box.getBoundingClientRect().top / innerHeight;
     cards.forEach((c, i) => {
       if (staged && tops[i] > 1) leave(c);
-      const p =
-        still.matches || c.classList.contains('in')
-          ? 1
-          : clamp((start(tops[i] - top) - tops[i] - columns[i] * 0.09) / (staged ? 0.16 : 0.2));
-      if (p !== depth[i]) {
-        depth[i] = p;
-        c.style.setProperty('--a', clamp(p * 2).toFixed(3));
-        c.style.setProperty('--b', clamp(p * 1.4 - 0.4).toFixed(3));
+      const p = c.classList.contains('in')
+        ? 1
+        : clamp((start(tops[i] - top) - tops[i] - columns[i] * 0.09) / (staged ? 0.16 : 0.2));
+      const shown = still.matches ? 1 : p; // with reduced motion the boxes are always there, and only their content fades in
+      if (shown !== depth[i]) {
+        depth[i] = shown;
+        c.style.setProperty('--a', clamp(shown * 2).toFixed(3));
+        c.style.setProperty('--b', clamp(shown * 1.4 - 0.4).toFixed(3));
       }
       if (staged && p === 1) arrive(c);
       // Desktop: the icon and words fade in once the box can be clearly seen, and out again when it is gone.

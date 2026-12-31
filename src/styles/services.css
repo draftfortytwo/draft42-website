@@ -545,9 +545,13 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .services :is(i, svg, li div, svg *) {
+  .services :is(i, svg *) {
     transition: none !important;
     animation: none !important;
+  }
+  .services li :is(.icon, div, .go) {
+    transform: none !important;
+    transition: opacity 0.9s var(--wait, 0s) ease-in-out !important;
   }
   .services li.on :is(.icon, div) {
     transform: none;
