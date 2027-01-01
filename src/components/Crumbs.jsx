@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { CaretRightIcon } from '@phosphor-icons/react';
 
-/* The breadcrumbs at the top right of every page but the homepage. trail runs from the homepage to this page, in
+/* The breadcrumbs at the top left of every page but the homepage. trail runs from the homepage to this page, in
    the shape of the entries in data/menu.js; the last one is where the reader is. */
 export default function Crumbs({ trail, tone }) {
   return (

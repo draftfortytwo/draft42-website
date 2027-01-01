@@ -4,7 +4,7 @@
   position: fixed;
   z-index: 5;
   top: max(28px, env(safe-area-inset-top));
-  right: max(6vw, 20px);
+  left: max(6vw, 20px);
   color: #17181b;
   animation: settle 0.9s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 }
