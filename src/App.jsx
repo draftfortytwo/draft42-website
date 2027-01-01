@@ -2,12 +2,14 @@ import { useCallback, useLayoutEffect, useRef } from 'react';
 import AboutPage from './components/AboutPage.jsx';
 import AboutStrip from './components/AboutStrip.jsx';
 import Contact from './components/Contact.jsx';
+import Crumbs from './components/Crumbs.jsx';
 import Dock from './components/Dock.jsx';
 import Hero from './components/Hero.jsx';
 import Services from './components/Services.jsx';
 import Work from './components/Work.jsx';
+import { MENU } from './data/menu.js';
 import { useCurrentSection } from './hooks/useCurrentSection.js';
-import { useDockTone } from './hooks/useDockTone.js';
+import { AT_CRUMBS, AT_DOCK, useDockTone } from './hooks/useDockTone.js';
 import { ABOUT_PAGE, useHash } from './hooks/useHash.js';
 
 const jump = (hash, otherwise) => {
@@ -19,7 +21,12 @@ const jump = (hash, otherwise) => {
 export default function App() {
   const onAboutPage = useHash() === ABOUT_PAGE;
   const section = useCurrentSection();
-  const [tone, updateTone] = useDockTone();
+  const [tone, updateDock] = useDockTone(AT_DOCK);
+  const [topTone, updateCrumbs] = useDockTone(AT_CRUMBS);
+  const updateTone = useCallback(() => {
+    updateDock();
+    updateCrumbs();
+  }, [updateDock, updateCrumbs]);
   const left = useRef(0); // where the reader was on the homepage, so Back returns to the same spot
   const wasOnAboutPage = useRef(null);
 
@@ -54,6 +61,7 @@ export default function App() {
         <Work />
         <Contact />
       </main>
+      {onAboutPage && <Crumbs trail={[MENU.hero, MENU.about]} tone={topTone} />}
       {onAboutPage && <AboutPage onFrame={updateTone} />}
       <Dock current={onAboutPage ? 'about' : section} tone={tone} onAbout={toAboutPage} />
     </>

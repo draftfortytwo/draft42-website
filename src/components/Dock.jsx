@@ -1,14 +1,6 @@
 import { useRef, useState } from 'react';
-import { DiamondIcon, IntersectIcon, ScribbleLoopIcon, StackIcon } from '@phosphor-icons/react';
+import { MENU } from '../data/menu.js';
 import { ABOUT_PAGE } from '../hooks/useHash.js';
-
-// The icons tell the life of a draft: the logo tile, a rough scribble, a stack of sheets, two circles meeting.
-const LINKS = [
-  { id: 'hero', name: 'Home', Icon: DiamondIcon, weight: 'fill' },
-  { id: 'about', href: ABOUT_PAGE, name: 'About', Icon: ScribbleLoopIcon, weight: 'bold' },
-  { id: 'work', name: 'Work', Icon: StackIcon, weight: 'fill' },
-  { id: 'contact', name: 'Contact', Icon: IntersectIcon, weight: 'fill' },
-];
 
 /* The main menu. A mouse or pen opens a pill by hovering; a tap shows the name briefly on the way to the
    section. */
@@ -21,7 +13,7 @@ export default function Dock({ current, tone, onAbout }) {
   };
   return (
     <nav className={`dock ${tone}`} aria-label="Main">
-      {LINKS.map(({ id, href = `#${id}`, name, Icon, weight }) => (
+      {Object.entries(MENU).map(([id, { href, name, Icon, weight }]) => (
         <a
           key={id}
           href={href}

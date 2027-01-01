@@ -19,6 +19,7 @@ npm run format   # tidy the code
 | ----------------------------------------------------------- | ------------------------------------ |
 | Projects: names, descriptions, logos, the pieces in folders | `src/data/projects.js`               |
 | Services: names and descriptions                            | `src/data/services.js`               |
+| Menu and breadcrumbs: names and icons                       | `src/data/menu.js`                   |
 | Team: names and photos on the About page                    | `src/data/team.js`                   |
 | Words in a section                                          | its file in `src/components/`        |
 | The day marks in the logo story                             | `src/data/marks.js`                  |

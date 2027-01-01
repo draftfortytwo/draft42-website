@@ -1,0 +1,35 @@
+import { Fragment } from 'react';
+import { CaretRightIcon } from '@phosphor-icons/react';
+
+/* The breadcrumbs at the top right of every page but the homepage. trail runs from the homepage to this page, in
+   the shape of the entries in data/menu.js; the last one is where the reader is. */
+export default function Crumbs({ trail, tone }) {
+  return (
+    <nav className={`crumbs ${tone}`} aria-label="Breadcrumbs">
+      <ol className="glass">
+        {trail.map(({ href, name, Icon, weight }, i) => {
+          const here = i === trail.length - 1;
+          return (
+            <Fragment key={name}>
+              <li>
+                <a
+                  href={href}
+                  aria-current={here ? 'page' : undefined}
+                  onClick={here ? () => scrollTo({ top: 0 }) : undefined}
+                >
+                  <Icon weight={weight} aria-hidden="true" />
+                  {name}
+                </a>
+              </li>
+              {!here && (
+                <li className="next" aria-hidden="true">
+                  <CaretRightIcon weight="bold" />
+                </li>
+              )}
+            </Fragment>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}

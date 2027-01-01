@@ -1,0 +1,99 @@
+/* BREADCRUMBS: one pill of the dock's glass. Each page in it is a smaller pill, brighter where the reader is. */
+.crumbs {
+  --size: 56px;
+  position: fixed;
+  z-index: 5;
+  top: max(28px, env(safe-area-inset-top));
+  right: max(6vw, 20px);
+  color: #17181b;
+  animation: settle 0.9s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+.crumbs ol {
+  list-style: none;
+  margin: 0;
+  padding: 0 6px;
+}
+.crumbs a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: calc(var(--size) - 12px);
+  padding: 0 18px 0 13px;
+  border-radius: 99px;
+  color: inherit;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1;
+  text-decoration: none;
+  outline: 0;
+  transition: background-color 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.crumbs a svg {
+  width: 22px;
+  height: 22px;
+}
+.crumbs .next svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin: 0 9px 0 0;
+  opacity: 0.6;
+}
+.crumbs a[aria-current] {
+  background: #ffffffcc;
+}
+.crumbs a:not([aria-current]):hover {
+  background: #ffffff73;
+}
+.crumbs a:not([aria-current]) {
+  padding-right: 11px;
+}
+.crumbs a:focus-visible {
+  outline: 2.5px solid #17181b;
+  outline-offset: -1px;
+}
+.crumbs.pale a[aria-current] {
+  background: #eed240;
+}
+.crumbs.night a[aria-current] {
+  background: #fff;
+}
+@media (max-width: 760px) {
+  .crumbs {
+    --size: 48px;
+    top: max(16px, env(safe-area-inset-top));
+  }
+  .crumbs ol {
+    padding: 0 5px;
+  }
+  .crumbs a {
+    height: calc(var(--size) - 10px);
+    gap: 7px;
+    padding: 0 14px 0 10px;
+    font-size: 15px;
+  }
+  .crumbs a:not([aria-current]) {
+    padding-right: 9px;
+  }
+  .crumbs a svg {
+    width: 19px;
+    height: 19px;
+  }
+  .crumbs .next svg {
+    width: 12px;
+    height: 12px;
+    margin-right: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crumbs {
+    animation: none;
+  }
+}
