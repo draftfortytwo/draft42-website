@@ -61,7 +61,7 @@ export default function AboutPage() {
         />
       </section>
       <LogoStory />
-      <section className="values" ref={values}>
+      <section className="values" data-dark ref={values}>
         <h2>What we hold on to</h2>
         <ul>
           {VALUES.map(({ Icon, name, text }) => (
@@ -118,7 +118,7 @@ export default function AboutPage() {
           ))}
         </ul>
       </section>
-      <footer>
+      <footer data-dark>
         <a href="https://www.draft42.com">www.draft42.com</a>
         <p>
           draft42 Creative Solutions (OPC) Private Limited

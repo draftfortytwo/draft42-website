@@ -1,18 +1,23 @@
 import { useRef, useState } from 'react';
 import { MENU } from '../data/menu.js';
+import { lens } from '../effects/lens.js';
+import { useEffectOn } from '../hooks/useEffectOn.js';
 import { ABOUT_PAGE } from '../hooks/useHash.js';
+import { AT_DOCK, useOverDark } from '../hooks/useOverDark.js';
 
 /* The main menu. A mouse or pen opens a pill by hovering; a tap shows the name briefly on the way to the
    section. */
 export default function Dock({ current, onAbout }) {
   const [open, setOpen] = useState(null);
   const timer = useRef();
+  const ref = useEffectOn(lens);
+  const dark = useOverDark(AT_DOCK);
   const show = (id) => {
     clearTimeout(timer.current);
     setOpen(id);
   };
   return (
-    <nav className="dock" aria-label="Main">
+    <nav className={dark ? 'dock dark' : 'dock'} aria-label="Main" ref={ref}>
       {Object.entries(MENU).map(([id, { href, name, Icon, weight }]) => (
         <a
           key={id}
