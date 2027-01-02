@@ -99,7 +99,7 @@
 }
 
 /* Over white the dock's circles take the yellow, so they stay visible. */
-:is(.dock, .crumbs).pale .glass {
+.dock.pale .glass {
   background: #f5e795e6;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -108,7 +108,7 @@
 .dock.pale a:is(.open, :focus-visible) > .glass {
   background: #eed240;
 }
-:is(.dock, .crumbs).night .glass {
+.dock.night .glass {
   background: #ffffffb3;
 }
 .dock.night a[aria-current] > .glass,

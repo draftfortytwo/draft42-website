@@ -3,9 +3,9 @@ import { CaretRightIcon } from '@phosphor-icons/react';
 
 /* The breadcrumbs at the top left of every page but the homepage. trail runs from the homepage to this page, in
    the shape of the entries in data/menu.js; the last one is where the reader is. */
-export default function Crumbs({ trail, tone }) {
+export default function Crumbs({ trail }) {
   return (
-    <nav className={`crumbs ${tone}`} aria-label="Breadcrumbs">
+    <nav className="crumbs" aria-label="Breadcrumbs">
       <ol className="glass">
         {trail.map(({ href, name, Icon, weight }, i) => {
           const here = i === trail.length - 1;

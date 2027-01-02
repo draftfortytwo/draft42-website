@@ -1,4 +1,5 @@
-/* BREADCRUMBS: one pill of the dock's glass. Each page in it is a smaller pill, brighter where the reader is. */
+/* BREADCRUMBS: one pill, shaped like the dock's glass but always a neutral white-grey, whatever is behind it. Each
+   page in it is a smaller pill, white where the reader is. */
 .crumbs {
   --size: 56px;
   position: fixed;
@@ -18,6 +19,13 @@
   list-style: none;
   margin: 0;
   padding: 0 6px;
+  background: #f0f0eff2;
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  box-shadow:
+    inset 0 0 0 1px #ffffff80,
+    inset 1px 1.5px 1px -0.5px #fff,
+    0 6px 18px -6px #17181b40;
 }
 .crumbs a {
   display: flex;
@@ -47,10 +55,11 @@
   opacity: 0.6;
 }
 .crumbs a[aria-current] {
-  background: #ffffffcc;
+  background: #fff;
+  box-shadow: 0 1px 4px #17181b1f;
 }
 .crumbs a:not([aria-current]):hover {
-  background: #ffffff73;
+  background: #ffffff99;
 }
 .crumbs a:not([aria-current]) {
   padding-right: 11px;
@@ -58,12 +67,6 @@
 .crumbs a:focus-visible {
   outline: 2.5px solid #17181b;
   outline-offset: -1px;
-}
-.crumbs.pale a[aria-current] {
-  background: #eed240;
-}
-.crumbs.night a[aria-current] {
-  background: #fff;
 }
 @media (max-width: 760px) {
   .crumbs {
