@@ -30,9 +30,9 @@ export default function TestimonialStrip({ onOpen }) {
       </div>
       <div className="foot">
         <div className="who" role="group" aria-label="Choose a client">
-          {clients.map(({ name, company, whiteLogo, logoSize }, i) => (
+          {clients.map(({ name, company, tab = company }, i) => (
             <button key={name} type="button" aria-pressed={i === shown} onClick={() => setShown(i)}>
-              <img src={whiteLogo} alt={company} style={{ '--size': logoSize }} />
+              {tab}
             </button>
           ))}
         </div>
