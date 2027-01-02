@@ -32,8 +32,8 @@
   border-radius: 99px;
   padding: 0 calc((var(--size) - 24px) / 2);
   background: #ffffff7a;
-  -webkit-backdrop-filter: blur(9px) saturate(1.5);
-  backdrop-filter: blur(9px) saturate(1.5);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
   box-shadow:
     inset 0 0 0 1px #ffffff59,
     inset 1px 1.5px 1px -0.5px #fffffff2,
@@ -98,15 +98,18 @@
   }
 }
 
-/* Over white the dock's circles take the yellow, so they stay visible. */
+/* Over white the glass takes a light grey, as strong as it needs to stay visible. No yellow. */
 .dock.pale .glass {
-  background: #f5e795e6;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  background: #dedee0cc;
+  box-shadow:
+    inset 0 0 0 1px #ffffff59,
+    inset 1px 1.5px 1px -0.5px #fffffff2,
+    inset -1px -1.5px 1px -0.5px #ffffffb3,
+    0 6px 18px -6px #17181b52;
 }
 .dock.pale a[aria-current] > .glass,
 .dock.pale a:is(.open, :focus-visible) > .glass {
-  background: #eed240;
+  background: #cbcbcee6;
 }
 .dock.night .glass {
   background: #ffffffb3;
