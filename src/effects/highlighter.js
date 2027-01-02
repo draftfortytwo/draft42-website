@@ -76,31 +76,21 @@ export function highlighter(box, signal) {
       size = parseFloat(getComputedStyle(mark).fontSize),
       h = size * 1.14,
       roll = dice(mark.textContent);
-    let clock = 0.15;
+    let clock = 0.1;
     const made = lines.map((line) => {
       const w = line.width + size * 0.1,
         { svg, pad } = stroke(w, h, roll),
-        time = 0.28 + w / size / 22; // seconds; long strokes take longer
+        time = 0.55 + w / size / 15; // seconds; long strokes take longer
       svg.style.left = `${line.left - home.left - size * 0.05 - pad}px`;
       svg.style.top = `${(line.top + line.bottom) / 2 - home.top - h / 2 - pad + size * roll(-0.01, 0.03)}px`;
       svg.style.setProperty('--at', `${clock.toFixed(2)}s`);
       svg.style.setProperty('--time', `${time.toFixed(2)}s`);
-      svg.style.setProperty('--end', `${(clock + time * 0.85).toFixed(2)}s`);
-      const row = { svg, line, clock, time };
-      clock += time + 0.1; // lifting the pen to the next line
-      return row;
+      svg.style.setProperty('--end', `${(clock + time * 0.7).toFixed(2)}s`);
+      clock += time * 0.82; // the next line starts while this one settles
+      return svg;
     });
-    for (const word of mark.children) {
-      const r = word.getBoundingClientRect(),
-        row = made.find(({ line }) => r.top < line.bottom && r.bottom > (line.top + line.bottom) / 2);
-      if (row)
-        word.style.setProperty(
-          '--at',
-          `${(row.clock + (row.time * (r.left + r.width / 2 - row.line.left)) / row.line.width).toFixed(2)}s`,
-        );
-    }
     quote.querySelectorAll('.stroke').forEach((old) => old.remove());
-    quote.append(...made.map(({ svg }) => svg));
+    quote.append(...made);
     quote.classList.add('inked');
   };
 

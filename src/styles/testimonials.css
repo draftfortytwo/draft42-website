@@ -134,35 +134,28 @@
   z-index: -1;
   overflow: visible;
   pointer-events: none;
-  clip-path: inset(0 100% 0 0);
+  /* A soft front edge that travels from left to right. */
+  mask: linear-gradient(90deg, #000 47%, #0000 53%) 100% 0 / 220% 100% no-repeat;
 }
 .stroke .stop {
   opacity: 0; /* the ink gathers once the nib has stopped */
 }
-/* On black, a word is white until the marker has passed it. */
-.praise .inked mark span {
-  color: #fff;
-}
+/* On black, the words are black too, so the marker brings them out as it passes. */
 /* A quote that is leaving keeps its marker until it has faded out. */
 .quotes .stroke,
-.quotes .stop,
-.quotes mark span {
+.quotes .stop {
   transition: all 0s 0.25s;
 }
 :is(.testimonials, .quotes .on) .drawn .stroke {
-  clip-path: inset(0);
-  transition: clip-path var(--time) calc(var(--at) + var(--lag, 0s)) cubic-bezier(0.45, 0.1, 0.4, 1);
+  mask-position: 0 0;
+  transition: mask-position var(--time) calc(var(--at) + var(--lag, 0s)) cubic-bezier(0.4, 0, 0.25, 1);
 }
 :is(.testimonials, .quotes .on) .drawn .stop {
   opacity: 1;
-  transition: opacity 0.45s calc(var(--end) + var(--lag, 0s)) ease-out;
-}
-.quotes .on .drawn mark span {
-  color: var(--ink);
-  transition: color 0.1s calc(var(--at) + var(--lag, 0s));
+  transition: opacity 0.9s calc(var(--end) + var(--lag, 0s)) ease-in-out;
 }
 .quotes .on {
-  --lag: 0.35s; /* the quote fades in first */
+  --lag: 0.3s; /* the quote fades in first */
 }
 
 .testimonials {
@@ -206,8 +199,7 @@
   .quotes figure,
   .quotes .on,
   .stroke,
-  .stop,
-  .praise mark span {
+  .stop {
     transition: none !important;
   }
 }
