@@ -15,7 +15,9 @@ import { projects } from '../data/projects.js';
 import { team } from '../data/team.js';
 import { valueCards } from '../effects/valueCards.js';
 import { useEffectOn } from '../hooks/useEffectOn.js';
+import { TESTIMONIALS } from '../hooks/useHash.js';
 import LogoStory from './LogoStory.jsx';
+import Testimonials from './Testimonials.jsx';
 
 const VALUES = [
   { Icon: HeartIcon, name: 'Human first', text: 'People think; AI powers the process.' },
@@ -39,7 +41,10 @@ const STEPS = [
 export default function AboutPage() {
   const title = useRef(null);
   const values = useEffectOn(valueCards);
-  useEffect(() => title.current.focus({ preventScroll: true }), []);
+  useEffect(() => {
+    const start = location.hash === TESTIMONIALS && document.querySelector(`${TESTIMONIALS} h2`);
+    (start || title.current).focus({ preventScroll: true });
+  }, []);
   return (
     <main className="about-page">
       <section className="intro">
@@ -118,6 +123,7 @@ export default function AboutPage() {
           ))}
         </ul>
       </section>
+      <Testimonials />
       <footer data-dark>
         <a href="https://www.draft42.com">www.draft42.com</a>
         <p>
