@@ -6,10 +6,11 @@ import Crumbs from './components/Crumbs.jsx';
 import Dock from './components/Dock.jsx';
 import Hero from './components/Hero.jsx';
 import Services from './components/Services.jsx';
+import TestimonialStrip from './components/TestimonialStrip.jsx';
 import Work from './components/Work.jsx';
 import { MENU } from './data/menu.js';
 import { useCurrentSection } from './hooks/useCurrentSection.js';
-import { ABOUT_PAGE, useHash } from './hooks/useHash.js';
+import { ABOUT_PAGE, TESTIMONIALS, useHash } from './hooks/useHash.js';
 
 const jump = (hash, otherwise) => {
   const to = hash && document.getElementById(hash.slice(1));
@@ -18,7 +19,8 @@ const jump = (hash, otherwise) => {
 };
 
 export default function App() {
-  const onAboutPage = useHash() === ABOUT_PAGE;
+  const hash = useHash();
+  const onAboutPage = hash === ABOUT_PAGE || hash === TESTIMONIALS;
   const section = useCurrentSection();
   const left = useRef(0); // where the reader was on the homepage, so Back returns to the same spot
   const wasOnAboutPage = useRef(null);
@@ -27,8 +29,11 @@ export default function App() {
     const was = wasOnAboutPage.current;
     if (was === onAboutPage) return;
     wasOnAboutPage.current = onAboutPage;
-    if (onAboutPage) scrollTo({ top: 0, behavior: 'instant' });
-    else if (was === null) jump(location.hash);
+    if (onAboutPage) {
+      const go = () => jump(location.hash, 0); // the top, or the client quotes
+      go();
+      requestAnimationFrame(go); // again, once the logo story has its height
+    } else if (was === null) jump(location.hash);
     else {
       const go = () => jump(location.hash, left.current);
       go();
@@ -51,6 +56,7 @@ export default function App() {
         <AboutStrip onOpen={leaveHome} />
         <Services />
         <Work />
+        <TestimonialStrip onOpen={leaveHome} />
         <Contact />
       </main>
       {onAboutPage && <Crumbs trail={[MENU.hero, MENU.about]} />}

@@ -1,0 +1,182 @@
+/* TESTIMONIALS. The strip on the homepage (.praise) and the full quotes on the About page (.testimonials). */
+.praise {
+  background: var(--ink);
+  color: #fff;
+  min-height: 92vh;
+  display: grid;
+  align-content: center;
+  gap: clamp(36px, 7vh, 72px);
+  padding: clamp(72px, 12vh, 130px) max(6vw, 20px) clamp(120px, 17vh, 170px);
+}
+.praise :is(h2, figure, blockquote) {
+  margin: 0;
+}
+.praise :is(h2, blockquote) {
+  font-family: 'Google Sans Flex Display', 'Google Sans Flex', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 600;
+}
+.praise h2 {
+  font-size: clamp(24px, 2.5vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+/* All quotes share one cell, so the strip keeps its height. The old one fades out, then the new one fades in. */
+.quotes {
+  display: grid;
+}
+.quotes figure {
+  grid-area: 1/1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(28px, 4.5vh, 48px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    visibility 0s 0.25s;
+}
+.quotes .on {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.45s 0.25s ease,
+    visibility 0s 0.25s;
+}
+.quotes blockquote {
+  max-width: 17em;
+  font-size: clamp(35px, 4.7vw, 76px);
+  line-height: 1.26; /* room for the marker between the lines */
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.quotes figcaption {
+  font-weight: 400;
+  color: #ffffffd1;
+}
+.quotes b {
+  display: block;
+  font-weight: 600;
+  font-size: clamp(19px, 1.5vw, 24px);
+  color: #fff;
+}
+.praise .foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 40px;
+  align-items: center;
+  justify-content: space-between;
+}
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px clamp(20px, 2.4vw, 40px);
+}
+.who button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffffffa6;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 0.45em;
+  transition:
+    color 0.25s,
+    text-decoration-color 0.25s;
+}
+.who button:hover {
+  color: #fff;
+}
+.who [aria-pressed='true'] {
+  color: #fff;
+  text-decoration-color: var(--deep);
+}
+.who button:focus-visible {
+  outline: 2.5px solid var(--deep);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.praise .more {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+}
+.praise .more svg {
+  fill: var(--ink);
+}
+.praise .more .ring {
+  fill: none;
+  stroke: var(--ink);
+}
+.praise .more:focus-visible {
+  outline-color: var(--deep);
+}
+
+/* The marker. On the About page it is drawn when the words come up. */
+.praise mark,
+.testimonials mark {
+  color: var(--ink);
+  padding: 0.02em 0.14em 0.06em;
+  margin: 0 -0.04em;
+  border-radius: 0.14em;
+  background: linear-gradient(var(--deep), var(--deep)) no-repeat 0 0 / 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.testimonials mark {
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+  background-size: 0 100%;
+  transition: background-size 0.9s 0.1s cubic-bezier(0.4, 0, 0.3, 1);
+}
+.testimonials mark.drawn {
+  background-size: 100% 100%;
+}
+
+.testimonials {
+  background: #fff;
+}
+.testimonials h2 {
+  margin-bottom: clamp(44px, 7vh, 76px) !important;
+}
+.testimonials h2:focus {
+  outline: 0;
+}
+.testimonials figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 24px 6vw;
+  margin: 0;
+  padding: clamp(36px, 6vh, 60px) 0;
+  border-top: 1.5px solid #17181b26;
+}
+.testimonials figure:last-child {
+  padding-bottom: 0;
+}
+.testimonials h3 {
+  margin-bottom: 8px !important;
+}
+.testimonials blockquote {
+  margin: 0;
+  max-width: 36em;
+  font-size: clamp(19px, 1.65vw, 26px);
+  line-height: 1.5;
+}
+.testimonials p + p {
+  margin-top: 0.8em !important;
+}
+@media (max-width: 760px) {
+  .testimonials figure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quotes figure,
+  .quotes .on,
+  .testimonials mark {
+    transition: none;
+  }
+}
