@@ -98,23 +98,30 @@
   }
 }
 
-/* Over white the glass takes a light grey, as strong as it needs to stay visible. No yellow. */
+/* Over white the glass stays white, and a soft shadow all round keeps it visible. The current one stands higher. */
 .dock.pale .glass {
-  background: #dedee0cc;
+  background: #ffffffb3;
   box-shadow:
     inset 0 0 0 1px #ffffff59,
     inset 1px 1.5px 1px -0.5px #fffffff2,
     inset -1px -1.5px 1px -0.5px #ffffffb3,
+    0 0 5px #17181b1f,
     0 6px 18px -6px #17181b52;
 }
 .dock.pale a[aria-current] > .glass,
 .dock.pale a:is(.open, :focus-visible) > .glass {
-  background: #cbcbcee6;
+  background: #fffffff2;
+  box-shadow:
+    inset 0 0 0 1px #ffffff59,
+    0 0 7px #17181b38,
+    0 9px 22px -5px #17181b80;
 }
+/* Over black it needs more white, or the black behind turns it grey. */
 .dock.night .glass {
-  background: #ffffffb3;
+  background: #ffffffed;
 }
 .dock.night a[aria-current] > .glass,
 .dock.night a:is(.open, :focus-visible) > .glass {
   background: #fff;
+  box-shadow: 0 0 16px #ffffff73;
 }
