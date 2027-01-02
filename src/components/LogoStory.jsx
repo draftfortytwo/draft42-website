@@ -11,8 +11,8 @@ const LINES = [
   'We craft with care, and we haven’t stopped since.',
 ];
 
-export default function LogoStory({ onFrame }) {
-  const ref = useEffectOn(logoStory, { onFrame });
+export default function LogoStory() {
+  const ref = useEffectOn(logoStory);
   return (
     <section className="story" id="story" aria-label="The story behind our logo" ref={ref}>
       <div className="pin">

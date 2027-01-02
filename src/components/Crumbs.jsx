@@ -6,7 +6,7 @@ import { CaretRightIcon } from '@phosphor-icons/react';
 export default function Crumbs({ trail }) {
   return (
     <nav className="crumbs" aria-label="Breadcrumbs">
-      <ol className="glass">
+      <ol className="button">
         {trail.map(({ href, name, Icon, weight }, i) => {
           const here = i === trail.length - 1;
           return (

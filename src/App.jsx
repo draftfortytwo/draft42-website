@@ -9,7 +9,6 @@ import Services from './components/Services.jsx';
 import Work from './components/Work.jsx';
 import { MENU } from './data/menu.js';
 import { useCurrentSection } from './hooks/useCurrentSection.js';
-import { useDockTone } from './hooks/useDockTone.js';
 import { ABOUT_PAGE, useHash } from './hooks/useHash.js';
 
 const jump = (hash, otherwise) => {
@@ -21,7 +20,6 @@ const jump = (hash, otherwise) => {
 export default function App() {
   const onAboutPage = useHash() === ABOUT_PAGE;
   const section = useCurrentSection();
-  const [tone, updateTone] = useDockTone();
   const left = useRef(0); // where the reader was on the homepage, so Back returns to the same spot
   const wasOnAboutPage = useRef(null);
 
@@ -36,8 +34,7 @@ export default function App() {
       go();
       requestAnimationFrame(go); // again, once the homepage has its height back
     }
-    updateTone();
-  }, [onAboutPage, updateTone]);
+  }, [onAboutPage]);
 
   const leaveHome = useCallback(() => {
     left.current = scrollY;
@@ -57,8 +54,8 @@ export default function App() {
         <Contact />
       </main>
       {onAboutPage && <Crumbs trail={[MENU.hero, MENU.about]} />}
-      {onAboutPage && <AboutPage onFrame={updateTone} />}
-      <Dock current={onAboutPage ? 'about' : section} tone={tone} onAbout={toAboutPage} />
+      {onAboutPage && <AboutPage />}
+      <Dock current={onAboutPage ? 'about' : section} onAbout={toAboutPage} />
     </>
   );
 }

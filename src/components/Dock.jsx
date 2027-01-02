@@ -4,7 +4,7 @@ import { ABOUT_PAGE } from '../hooks/useHash.js';
 
 /* The main menu. A mouse or pen opens a pill by hovering; a tap shows the name briefly on the way to the
    section. */
-export default function Dock({ current, tone, onAbout }) {
+export default function Dock({ current, onAbout }) {
   const [open, setOpen] = useState(null);
   const timer = useRef();
   const show = (id) => {
@@ -12,7 +12,7 @@ export default function Dock({ current, tone, onAbout }) {
     setOpen(id);
   };
   return (
-    <nav className={`dock ${tone}`} aria-label="Main">
+    <nav className="dock" aria-label="Main">
       {Object.entries(MENU).map(([id, { href, name, Icon, weight }]) => (
         <a
           key={id}
@@ -28,7 +28,7 @@ export default function Dock({ current, tone, onAbout }) {
             timer.current = setTimeout(() => setOpen(null), 1400);
           }}
         >
-          <span className="glass">
+          <span className="button">
             <Icon weight={weight} aria-hidden="true" />
             <span className="name">
               <span>{name}</span>

@@ -36,13 +36,13 @@ const STEPS = [
   { name: 'Finish', text: 'The last details get the same care as the first idea.' },
 ];
 
-export default function AboutPage({ onFrame }) {
+export default function AboutPage() {
   const title = useRef(null);
   const values = useEffectOn(valueCards);
   useEffect(() => title.current.focus({ preventScroll: true }), []);
   return (
     <main className="about-page">
-      <section className="intro" data-dock="pale">
+      <section className="intro">
         <div>
           <h1 tabIndex={-1} ref={title}>
             We’re <span>draft42</span>.
@@ -60,8 +60,8 @@ export default function AboutPage({ onFrame }) {
           alt="A green city bus on a Bengaluru road lined with trees in pink bloom"
         />
       </section>
-      <LogoStory onFrame={onFrame} />
-      <section className="values" data-dock="night" ref={values}>
+      <LogoStory />
+      <section className="values" ref={values}>
         <h2>What we hold on to</h2>
         <ul>
           {VALUES.map(({ Icon, name, text }) => (
@@ -73,7 +73,7 @@ export default function AboutPage({ onFrame }) {
           ))}
         </ul>
       </section>
-      <section className="team" data-dock="pale">
+      <section className="team">
         <h2>The people behind</h2>
         <ul>
           {team.map(({ name, photo }) => (
@@ -103,7 +103,7 @@ export default function AboutPage({ onFrame }) {
           ))}
         </ol>
       </section>
-      <section className="trust" data-dock="pale">
+      <section className="trust">
         <h2>Trusted by</h2>
         <ul>
           {projects.map(({ name, logo }) => (
@@ -118,7 +118,7 @@ export default function AboutPage({ onFrame }) {
           ))}
         </ul>
       </section>
-      <footer data-dock="night">
+      <footer>
         <a href="https://www.draft42.com">www.draft42.com</a>
         <p>
           draft42 Creative Solutions (OPC) Private Limited
