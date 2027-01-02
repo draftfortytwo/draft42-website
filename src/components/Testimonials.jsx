@@ -10,9 +10,10 @@ export default function Testimonials() {
   return (
     <section className="testimonials" id={TESTIMONIALS.slice(1)} ref={ref}>
       <h2 tabIndex={-1}>What our clients say</h2>
-      {testimonials.map(({ name, role, company, quote }) => (
+      {testimonials.map(({ name, role, company, logo, quote }) => (
         <figure key={name}>
           <figcaption>
+            <img src={logo} alt="" />
             <h3>{name}</h3>
             {role}
             <br />
