@@ -8,7 +8,7 @@ import Marked from './Marked.jsx';
 export default function Testimonials() {
   const ref = useEffectOn(highlighter);
   return (
-    <section className="testimonials" id={TESTIMONIALS.slice(1)} ref={ref}>
+    <section className="testimonials" data-dock="pale" id={TESTIMONIALS.slice(1)} ref={ref}>
       <h2 tabIndex={-1}>What our clients say</h2>
       {testimonials.map(({ name, role, company, logo, quote }) => (
         <figure key={name}>

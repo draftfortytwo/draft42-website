@@ -1,5 +1,5 @@
-/* BREADCRUMBS: one pill in the dock's look (.button in dock.css). Each page in it is a smaller pill, white where the
-   reader is. */
+/* BREADCRUMBS: one pill of plain translucent glass, without the yellow the dock takes over white. Each page in it is a
+   smaller pill, white where the reader is. */
 .crumbs {
   --size: 56px;
   position: fixed;
@@ -18,14 +18,32 @@
 .crumbs ol {
   list-style: none;
   margin: 0;
+  display: flex;
+  align-items: center;
+  height: var(--size);
   padding: 0 6px;
+  border-radius: 99px;
   background-color: #ffffff73;
+  background-image: linear-gradient(#17181b0f, #17181b0f); /* a trace of grey, so it can be seen on white */
+  box-shadow:
+    inset 0 0 0 1px var(--edge, #ffffff73),
+    0 0 16px #17181b24;
+  transition: background-color 0.3s;
   /* More blur than the dock, so the words stay readable when a headline passes behind. */
   -webkit-backdrop-filter: blur(9px);
   backdrop-filter: blur(9px);
 }
+.crumbs.dark {
+  --on-glass: #fff;
+  --edge: #ffffff26;
+}
 .crumbs.dark ol {
   background: #3a3b3eb3;
+}
+.crumbs svg {
+  flex: none;
+  margin: -1px;
+  fill: currentColor;
 }
 .crumbs a {
   display: flex;
@@ -102,5 +120,14 @@
 @media (prefers-reduced-motion: reduce) {
   .crumbs {
     animation: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .crumbs ol,
+  .crumbs.dark ol {
+    background: #f4f4f3;
+  }
+  .crumbs.dark {
+    --on-glass: #17181b;
   }
 }

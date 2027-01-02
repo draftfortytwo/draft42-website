@@ -47,7 +47,7 @@ export default function AboutPage() {
   }, []);
   return (
     <main className="about-page">
-      <section className="intro">
+      <section className="intro" data-dock="pale">
         <div>
           <h1 tabIndex={-1} ref={title}>
             We’re <span>draft42</span>.
@@ -66,7 +66,7 @@ export default function AboutPage() {
         />
       </section>
       <LogoStory />
-      <section className="values" data-dark ref={values}>
+      <section className="values" data-dock="night" ref={values}>
         <h2>What we hold on to</h2>
         <ul>
           {VALUES.map(({ Icon, name, text }) => (
@@ -78,7 +78,7 @@ export default function AboutPage() {
           ))}
         </ul>
       </section>
-      <section className="team">
+      <section className="team" data-dock="pale">
         <h2>The people behind</h2>
         <ul>
           {team.map(({ name, photo }) => (
@@ -108,7 +108,7 @@ export default function AboutPage() {
           ))}
         </ol>
       </section>
-      <section className="trust">
+      <section className="trust" data-dock="pale">
         <h2>Trusted by</h2>
         <ul>
           {projects.map(({ name, logo }) => (
@@ -124,7 +124,7 @@ export default function AboutPage() {
         </ul>
       </section>
       <Testimonials />
-      <footer data-dark>
+      <footer data-dock="night">
         <a href="https://www.draft42.com">www.draft42.com</a>
         <p>
           draft42 Creative Solutions (OPC) Private Limited

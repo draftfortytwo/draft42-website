@@ -1,14 +1,14 @@
 import { Fragment } from 'react';
 import { CaretRightIcon } from '@phosphor-icons/react';
-import { AT_CRUMBS, useOverDark } from '../hooks/useOverDark.js';
+import { AT_CRUMBS, useTone } from '../hooks/useTone.js';
 
 /* The breadcrumbs at the top left of every page but the homepage. trail runs from the homepage to this page, in
    the shape of the entries in data/menu.js; the last one is where the reader is. */
 export default function Crumbs({ trail }) {
-  const dark = useOverDark(AT_CRUMBS);
+  const dark = useTone(AT_CRUMBS) === 'night';
   return (
     <nav className={dark ? 'crumbs dark' : 'crumbs'} aria-label="Breadcrumbs">
-      <ol className="button">
+      <ol>
         {trail.map(({ href, name, Icon, weight }, i) => {
           const here = i === trail.length - 1;
           return (

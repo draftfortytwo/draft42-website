@@ -174,6 +174,8 @@ export function logoStory(box, signal) {
     reels[1].style.transform = `translateY(calc(var(--d)*${-v}))`;
     const say = w > 0.35 ? lines.length - 1 : Math.min(lines.length - 2, Math.floor(n / 10)); // a new line on days 10, 20, 30 and 40
     lines.forEach((l, i) => l.classList.toggle('on', i === say));
+    if (w > 0.5) box.dataset.dock = 'pale';
+    else delete box.dataset.dock; // the dock turns yellow over the white page
     if (v !== goal || w !== last) go();
   };
   let v = 1,

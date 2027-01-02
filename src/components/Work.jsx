@@ -6,7 +6,14 @@ import { useEffectOn } from '../hooks/useEffectOn.js';
 export default function Work() {
   const ref = useEffectOn(folders);
   return (
-    <section className="work" id="work" data-menu="work" aria-label="Companies we’ve worked with" ref={ref}>
+    <section
+      className="work"
+      data-dock="pale"
+      id="work"
+      data-menu="work"
+      aria-label="Companies we’ve worked with"
+      ref={ref}
+    >
       <div className="desk">
         <h2>Companies we’ve worked with</h2>
         <div className="row">

@@ -1,20 +1,20 @@
 import { useRef, useState } from 'react';
 import { MENU } from '../data/menu.js';
 import { ABOUT_PAGE } from '../hooks/useHash.js';
-import { AT_DOCK, useOverDark } from '../hooks/useOverDark.js';
+import { AT_DOCK, useTone } from '../hooks/useTone.js';
 
 /* The main menu. A mouse or pen opens a pill by hovering; a tap shows the name briefly on the way to the
    section. */
 export default function Dock({ current, onAbout }) {
   const [open, setOpen] = useState(null);
   const timer = useRef();
-  const dark = useOverDark(AT_DOCK);
+  const tone = useTone(AT_DOCK);
   const show = (id) => {
     clearTimeout(timer.current);
     setOpen(id);
   };
   return (
-    <nav className={dark ? 'dock dark' : 'dock'} aria-label="Main">
+    <nav className={`dock ${tone}`} aria-label="Main">
       {Object.entries(MENU).map(([id, { href, name, Icon, weight }]) => (
         <a
           key={id}
@@ -30,7 +30,7 @@ export default function Dock({ current, onAbout }) {
             timer.current = setTimeout(() => setOpen(null), 1400);
           }}
         >
-          <span className="button">
+          <span className="glass">
             <Icon weight={weight} aria-hidden="true" />
             <span className="name">
               <span>{name}</span>

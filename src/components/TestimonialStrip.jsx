@@ -40,7 +40,7 @@ export default function TestimonialStrip({ onOpen }) {
       className="praise"
       id="testimonials"
       data-menu="work"
-      data-dark
+      data-dock="night"
       aria-labelledby="praise-title"
       ref={ref}
     >
