@@ -1,6 +1,9 @@
+import { ArrowRightIcon } from '@phosphor-icons/react';
+import { projectPages, slugOf } from '../data/projectPages.js';
 import { projects } from '../data/projects.js';
 import { folders } from '../effects/folders.js';
 import { useEffectOn } from '../hooks/useEffectOn.js';
+import { openProject, projectHash } from '../hooks/useHash.js';
 
 // To change a project, edit src/data/projects.js.
 export default function Work() {
@@ -37,7 +40,23 @@ export default function Work() {
         <div className="notes">
           {projects.map(({ name, about }) => (
             <div key={name}>
-              <h3>{name}</h3>
+              <h3>
+                {projectPages[slugOf(name)] ? (
+                  <a
+                    href={projectHash(slugOf(name))}
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey) return; // a new tab
+                      e.preventDefault();
+                      openProject(slugOf(name));
+                    }}
+                  >
+                    {name}
+                    <ArrowRightIcon weight="bold" aria-hidden="true" />
+                  </a>
+                ) : (
+                  name
+                )}
+              </h3>
               <p>{about}</p>
             </div>
           ))}

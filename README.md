@@ -1,6 +1,6 @@
 # draft42 website
 
-The draft42 homepage and About page, built with React and Vite.
+The draft42 homepage, About page and project pages, built with React and Vite.
 
 ## Run it
 
@@ -18,6 +18,7 @@ npm run format   # tidy the code
 | To change                                                   | Edit                                 |
 | ----------------------------------------------------------- | ------------------------------------ |
 | Projects: names, descriptions, logos, the pieces in folders | `src/data/projects.js`               |
+| Project pages: words, pictures, quote                       | `src/data/projectPages.js`           |
 | Services: names and descriptions                            | `src/data/services.js`               |
 | Menu and breadcrumbs: names and icons                       | `src/data/menu.js`                   |
 | Client quotes and logos, on the homepage and the About page | `src/data/testimonials.js`           |
@@ -30,6 +31,9 @@ npm run format   # tidy the code
 `src/components` holds the page. `src/effects` holds the scroll animations, one file per section. They write to
 the page directly rather than through React state, because they change something on every frame. `src/shaders`
 holds the glass, the paper and the amber line.
+
+A project page opens at `#project-` and the project's name, such as `#project-4good-ai`. A project gets a page once it has
+an entry in `src/data/projectPages.js`; its folder on the homepage then opens it.
 
 The About page opens at `#about-draft42`, and holds the 42 days logo story. Add `?line=7` to the address to repeat the same path of the amber line.
 
@@ -48,4 +52,4 @@ The site is live at https://draftfortytwo.github.io/draft42-website/. Every push
 
 ## Still placeholders
 
-The Contact section, the project descriptions and pictures, and the file types on the pieces in the folders.
+The Contact section, the approach text and the quote on the 4good.ai page, the project descriptions and pictures, and the file types on the pieces in the folders.

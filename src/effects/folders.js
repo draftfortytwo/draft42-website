@@ -1,5 +1,8 @@
 import { fileIcons } from '../data/fileIcons.js';
+import { FOLDER_BACK, FOLDER_FRONT } from '../data/folder.js';
+import { projectPages, slugOf } from '../data/projectPages.js';
 import { projects } from '../data/projects.js';
+import { openProject } from '../hooks/useHash.js';
 
 /* WORK: the folders move along one diagonal with the scroll. The one in the middle grows, turns towards the reader and opens. */
 export function folders(box, signal) {
@@ -19,9 +22,6 @@ export function folders(box, signal) {
     };
   const LEAN = 5,
     RISE = 1.06; // how far the back stands off the front when closed
-  const BACK =
-      'M0 22Q0 6 16 6H98Q108 6 114 13L122 22Q126 27 134 27H284Q300 27 300 43V206Q300 222 284 222H16Q0 222 0 206Z',
-    FRONT = 'M0 66Q0 50 16 50H284Q300 50 300 66V206Q300 222 284 222H16Q0 222 0 206Z';
   /* Every part of a folder is painted once, onto its own small canvas. While scrolling, the browser only moves the
      finished pictures about, which is what keeps this smooth. */
   const all = [...row.children].map((e, i) => {
@@ -55,8 +55,8 @@ export function folders(box, signal) {
     const size = F,
       z = F / 300,
       h = F * 0.74,
-      back = new Path2D(BACK),
-      face = new Path2D(FRONT);
+      back = new Path2D(FOLDER_BACK),
+      face = new Path2D(FOLDER_FRONT);
     for (const f of all) {
       let g = canvas(f.back, 0, 0, F, h, 2, F / 2, h);
       g.scale(z, z);
@@ -173,6 +173,8 @@ export function folders(box, signal) {
     const b = box.getBoundingClientRect();
     if (!W || b.bottom < -50 || b.top > H * 1.1) return;
     const dt = Math.min(64, time - then);
+    // Coming back from a project page lands on its folder at once, without running through the row.
+    if (time - then > 300 && Math.abs(raw() - p) > 1) p = Math.round(raw());
     then = time;
     // The row follows the scroll without stopping, only slowing a little as each folder passes the middle.
     // Once the reader has stopped, the nearest folder glides into place.
@@ -285,7 +287,17 @@ export function folders(box, signal) {
   );
   addEventListener('pointercancel', () => (drag = null), { signal }); // the browser took over: an ordinary scroll
   for (const f of all) {
-    f.e.addEventListener('click', () => swiped || show(f.i), { signal });
+    // A click brings a folder to the middle. There, it opens the project's page, if there is one.
+    f.e.addEventListener(
+      'click',
+      () => {
+        if (swiped) return;
+        const slug = slugOf(projects[f.i].name);
+        if (f.i === now && projectPages[slug]) openProject(slug);
+        else show(f.i);
+      },
+      { signal },
+    );
     f.e.addEventListener(
       'pointerenter',
       (e) => {

@@ -1,0 +1,477 @@
+/* A PROJECT PAGE. Laid out like a document: a cover, a narrow column of text, and the steps on the left. */
+.project {
+  --side: max(6vw, 20px);
+  --rail: clamp(200px, 19vw, 290px); /* the steps and the space beside them */
+  background: #fff;
+  font-size: clamp(17px, 1.3vw, 20px);
+}
+.project :is(h1, h2, h3, p, dl, dd, figure, blockquote, ol) {
+  margin: 0;
+  padding: 0;
+}
+.project :is(h1, h2, h3, blockquote, .label b) {
+  font-family: 'Google Sans Flex Display', 'Google Sans Flex', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.project h1:focus {
+  outline: 0;
+}
+.cover {
+  position: relative;
+  height: clamp(250px, 44vh, 460px);
+  overflow: hidden;
+  background: var(--tint);
+}
+/* The client's mark, cropped so closely that it becomes a pattern. */
+.cover img {
+  position: absolute;
+  right: -4vw;
+  top: 50%;
+  width: max(64vw, 520px);
+  height: auto;
+  transform: translateY(-46%);
+  mix-blend-mode: multiply;
+}
+.sheet {
+  position: relative;
+}
+.sheet > section {
+  padding: clamp(56px, 9vh, 100px) var(--side) 0 calc(var(--side) + var(--rail));
+}
+.sheet > section.company {
+  padding-top: 0;
+}
+.sheet > section:last-of-type {
+  padding-bottom: clamp(80px, 14vh, 160px);
+}
+.icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(92px, 8.6vw, 132px);
+  aspect-ratio: 1;
+  margin-top: calc(clamp(92px, 8.6vw, 132px) * -0.55);
+  border-radius: 24%;
+  background: #fff;
+  box-shadow: 0 4px 22px #17181b1f;
+}
+.icon img {
+  width: 64%;
+  height: auto;
+}
+.project h1 {
+  margin-top: 26px;
+  font-size: clamp(44px, 6.3vw, 104px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+.project h2 {
+  margin-bottom: clamp(20px, 3vh, 32px);
+  font-size: clamp(30px, 3.1vw, 50px);
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+}
+.project h3 {
+  font-size: clamp(19px, 1.5vw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.008em;
+}
+.sheet > section > p {
+  max-width: 35em;
+}
+.sheet > section > p + p {
+  margin-top: 1em;
+}
+.sheet > section > .lead {
+  max-width: 27em;
+  font-size: clamp(20px, 1.85vw, 29px);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.company .lead {
+  margin-top: 20px;
+}
+
+/* The properties under the title. */
+.project dl {
+  margin-top: clamp(28px, 4.5vh, 44px);
+  display: grid;
+  gap: 14px;
+}
+.project dl > div {
+  display: grid;
+  grid-template-columns: 178px minmax(0, 1fr);
+  align-items: start;
+}
+.project dt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  color: #5d5f66;
+  font-size: 17px;
+}
+.project dt svg {
+  width: 20px;
+  height: 20px;
+}
+.project dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.project dd span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 9px;
+  background: #f1f1ef;
+  font-size: 16px;
+  line-height: 1;
+}
+.project dd span:has(svg) {
+  padding-left: 10px;
+  background: #faedb0;
+}
+.project dd svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* The steps. They stay in view while the page passes; the line joins the middles of the dots. */
+.rail {
+  position: absolute;
+  z-index: 2;
+  inset: clamp(56px, 9vh, 100px) auto clamp(80px, 14vh, 160px) var(--side);
+  pointer-events: none;
+}
+.rail nav {
+  --row: 46px;
+  --dot: 11px;
+  position: sticky;
+  top: calc(50vh - var(--row) * 2.5);
+  pointer-events: auto;
+}
+.rail nav::before,
+.fill::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--dot) / 2 - 1px);
+  top: calc(var(--row) / 2);
+  bottom: calc(var(--row) / 2);
+  width: 2px;
+  background: #17181b24;
+}
+.rail ol {
+  list-style: none;
+}
+.rail button {
+  display: block;
+  height: var(--row);
+  padding: 0 10px 0 28px;
+  border: 0;
+  background: none;
+  color: #17181b9e;
+  font: inherit;
+  font-size: 17px;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.rail button:is(:hover, [aria-current]) {
+  color: var(--ink);
+}
+.rail button[aria-current] {
+  font-weight: 600;
+}
+.rail button:focus-visible {
+  outline: 2.5px solid var(--ink);
+  outline-offset: -4px;
+  border-radius: 10px;
+}
+.fill {
+  --on: #f0c30f;
+  --off: #d3d3d4;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fill.over {
+  --on: var(--ink);
+  --off: #b8a136;
+}
+.fill::before {
+  background: var(--on);
+  transform: scaleY(var(--at, 0));
+  transform-origin: top;
+}
+.fill i {
+  position: relative;
+  display: grid;
+  align-items: center;
+  height: var(--row);
+}
+.fill i::before {
+  content: '';
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: var(--off);
+  transition:
+    background-color 0.3s,
+    scale 0.3s;
+}
+.fill i.done::before {
+  background: var(--on);
+}
+.fill i.here::before {
+  scale: 1.45;
+}
+.bar {
+  display: none;
+}
+
+/* The pieces of work. */
+.pieces {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(36px, 6vh, 64px) clamp(16px, 2vw, 32px);
+}
+.pieces .wide {
+  grid-column: 1/-1;
+}
+.pieces span {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: clamp(18px, 1.8vw, 28px);
+  overflow: hidden;
+  background: #f1f1f1;
+}
+.pieces span:not(.cutout) {
+  aspect-ratio: 5/4;
+}
+.pieces span:not(.cutout) img {
+  object-fit: contain; /* the whole picture; its own grey runs into the tile's */
+}
+.pieces .wide span:not(.cutout) img {
+  object-fit: cover;
+}
+.pieces .wide span:not(.cutout) {
+  aspect-ratio: 3/2;
+}
+.pieces img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pieces .cutout {
+  background: var(--tint);
+}
+.pieces .cutout img {
+  object-fit: contain;
+  padding: 13%;
+  mix-blend-mode: multiply;
+}
+.pieces figcaption {
+  margin-top: 18px;
+  max-width: 32em;
+}
+.pieces figcaption p {
+  margin-top: 5px;
+  color: #17181bd1;
+}
+
+/* The client's words break out of the column, across the whole page. */
+.sheet > .words {
+  margin-top: clamp(80px, 14vh, 150px);
+  margin-bottom: clamp(24px, 5vh, 50px);
+  padding-top: clamp(80px, 15vh, 160px);
+  padding-bottom: clamp(80px, 15vh, 160px);
+  background: var(--deep);
+  min-height: 74vh;
+  display: grid;
+  align-content: center;
+}
+.words blockquote {
+  max-width: 12em;
+  font-size: clamp(38px, 5.4vw, 88px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-indent: -0.42em; /* the quote mark hangs outside the text */
+}
+.words figcaption {
+  margin-top: clamp(24px, 4vh, 40px);
+}
+.words b {
+  display: block;
+  font-weight: 600;
+}
+
+/* The next folder, half open. */
+.next-project {
+  background: var(--ink);
+  color: #fff;
+}
+.next-project a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 40px 6vw;
+  padding: clamp(90px, 15vh, 150px) var(--side) clamp(130px, 20vh, 190px) calc(var(--side) + var(--rail));
+  color: inherit;
+  text-decoration: none;
+  outline: 0;
+}
+.label {
+  color: #ffffffb8;
+}
+.label b {
+  display: block;
+  margin-top: 6px;
+  color: #fff;
+  font-size: clamp(40px, 5.4vw, 88px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.half-open {
+  --f: clamp(220px, 27vw, 400px);
+  position: relative;
+  width: var(--f);
+  aspect-ratio: 300/222;
+  margin-top: calc(var(--f) * 0.16);
+}
+.half-open > * {
+  position: absolute;
+  transition: transform 0.6s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.half-open svg {
+  inset: 0;
+  width: 100%;
+  overflow: visible;
+}
+.half-open img {
+  left: 20%;
+  top: 14%;
+  width: 60%;
+  aspect-ratio: 60/46;
+  object-fit: cover;
+  border-radius: 3%;
+  box-shadow: 0 2px 14px #3a2a0040;
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+}
+.half-open img:nth-of-type(1) {
+  --x: -27%;
+  --y: -26%;
+  --r: -6deg;
+}
+.half-open img:nth-of-type(2) {
+  --x: 27%;
+  --y: -30%;
+  --r: 7deg;
+}
+.half-open img:nth-of-type(3) {
+  --x: 0%;
+  --y: -18%;
+  --r: -1deg;
+}
+.half-open svg:last-child {
+  transform-origin: 50% 100%;
+  transform: skewX(-4deg) scaleY(0.95);
+}
+.next-project a:is(:hover, :focus-visible) img {
+  transform: translate(calc(var(--x) * 1.15), calc(var(--y) * 1.7)) rotate(calc(var(--r) * 1.3));
+}
+.next-project a:is(:hover, :focus-visible) svg:last-child {
+  transform: skewX(-7deg) scaleY(0.9);
+}
+.next-project a:focus-visible .label b {
+  outline: 2.5px solid var(--deep);
+  outline-offset: 8px;
+  border-radius: 6px;
+}
+
+@media (max-width: 960px) {
+  .project {
+    --rail: 0px;
+  }
+  .rail {
+    display: none;
+  }
+  /* The steps as a small bar under the breadcrumbs, once the cover has gone. */
+  .bar {
+    position: fixed;
+    z-index: 4;
+    top: calc(max(16px, env(safe-area-inset-top)) + 56px);
+    left: var(--side);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 99px;
+    background: #fffffff0;
+    box-shadow: 0 0 14px #17181b26;
+    font-size: 14px;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s,
+      visibility 0s 0.3s;
+  }
+  .bar.on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s;
+  }
+  .bar b {
+    font-weight: 600;
+  }
+  .bar span {
+    display: flex;
+    gap: 4px;
+  }
+  .bar i {
+    width: 16px;
+    height: 4px;
+    border-radius: 9px;
+    background: #17181b24;
+    transition: background-color 0.3s;
+  }
+  .bar .done {
+    background: #f0c30f;
+  }
+}
+@media (max-width: 960px) and (min-width: 761px) {
+  .bar {
+    top: calc(max(28px, env(safe-area-inset-top)) + 64px);
+  }
+}
+@media (max-width: 760px) {
+  .project dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .pieces {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .words blockquote {
+    text-indent: 0;
+  }
+  .next-project a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .half-open {
+    --f: min(70vw, 300px);
+    justify-self: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .half-open > *,
+  .fill i::before {
+    transition: none;
+  }
+}
