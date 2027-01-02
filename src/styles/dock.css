@@ -32,18 +32,15 @@
   height: var(--size);
   border-radius: 99px;
   padding: 0 calc((var(--size) - 24px) / 2);
-  /* Clear, thick glass: see-through in the middle, lit along the edge from two sides, a little denser where it curves,
-     with a trace of warm and cool where the light splits. effects/lens.js bends the page behind it. */
-  background: linear-gradient(135deg, #ffffff6b, #ffffff1f 42%, #ffffff14 58%, #ffffff52) #17181b12;
-  -webkit-backdrop-filter: blur(2.5px) saturate(1.15);
-  backdrop-filter: blur(2.5px) saturate(1.15);
+  /* Plain translucent glass: what is behind it shows through, softly blurred. A white edge and a soft shadow, no colour
+     and no outline. */
+  background: #ffffff47;
+  background-image: linear-gradient(#17181b0f, #17181b0f); /* a trace of grey, so it can be seen on white */
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
   box-shadow:
-    inset 1.5px 1.5px 1px -0.5px #fffffff2,
-    inset -1.5px -1.5px 1px -0.5px #ffffffd9,
-    inset 4px 2px 5px -3px #ffb27a80,
-    inset -4px -2px 5px -3px #7ac4ff8c,
-    inset 0 0 10px #17181b1f,
-    0 0 16px #17181b29;
+    inset 0 0 0 1px var(--edge, #ffffff73),
+    0 0 16px #17181b24;
   transition: background-color 0.3s;
 }
 .button svg {
@@ -79,7 +76,7 @@
   width: 4px;
 }
 .dock a[aria-current] > .button {
-  background: linear-gradient(135deg, #ffffffeb, #ffffffad 45%, #ffffff9e 58%, #ffffffe0);
+  background: #ffffffc7;
 }
 .dock a:is(.open, :focus-visible) > .button {
   background: #ffffffbf;
@@ -106,6 +103,7 @@
 /* Over a dark section the glass stays as clear, and the icons turn light. */
 .dark {
   --on-glass: #fff;
+  --edge: #ffffff26;
 }
 .dock.dark a:is([aria-current], .open, :focus-visible) {
   --on-glass: #17181b;

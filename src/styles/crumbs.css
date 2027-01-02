@@ -2,7 +2,6 @@
    reader is. */
 .crumbs {
   --size: 56px;
-  --frost: 7; /* more than the dock, so the words stay readable when a headline passes behind */
   position: fixed;
   z-index: 5;
   top: max(28px, env(safe-area-inset-top));
@@ -20,12 +19,13 @@
   list-style: none;
   margin: 0;
   padding: 0 6px;
-  background: linear-gradient(135deg, #ffffff8f, #ffffff57 42%, #ffffff4d 58%, #ffffff7a) #17181b12;
-  -webkit-backdrop-filter: blur(7px) saturate(1.15);
-  backdrop-filter: blur(7px) saturate(1.15);
+  background-color: #ffffff73;
+  /* More blur than the dock, so the words stay readable when a headline passes behind. */
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
 }
 .crumbs.dark ol {
-  background: linear-gradient(135deg, #ffffff38, #ffffff14 42%, #ffffff0f 58%, #ffffff2e) #17181b9e;
+  background: #3a3b3eb3;
 }
 .crumbs a {
   display: flex;

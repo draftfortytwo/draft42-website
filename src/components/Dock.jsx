@@ -1,7 +1,5 @@
 import { useRef, useState } from 'react';
 import { MENU } from '../data/menu.js';
-import { lens } from '../effects/lens.js';
-import { useEffectOn } from '../hooks/useEffectOn.js';
 import { ABOUT_PAGE } from '../hooks/useHash.js';
 import { AT_DOCK, useOverDark } from '../hooks/useOverDark.js';
 
@@ -10,14 +8,13 @@ import { AT_DOCK, useOverDark } from '../hooks/useOverDark.js';
 export default function Dock({ current, onAbout }) {
   const [open, setOpen] = useState(null);
   const timer = useRef();
-  const ref = useEffectOn(lens);
   const dark = useOverDark(AT_DOCK);
   const show = (id) => {
     clearTimeout(timer.current);
     setOpen(id);
   };
   return (
-    <nav className={dark ? 'dock dark' : 'dock'} aria-label="Main" ref={ref}>
+    <nav className={dark ? 'dock dark' : 'dock'} aria-label="Main">
       {Object.entries(MENU).map(([id, { href, name, Icon, weight }]) => (
         <a
           key={id}
