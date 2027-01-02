@@ -1,12 +1,12 @@
 import { testimonials } from '../data/testimonials.js';
-import { highlights } from '../effects/highlights.js';
+import { highlighter } from '../effects/highlighter.js';
 import { useEffectOn } from '../hooks/useEffectOn.js';
 import { TESTIMONIALS } from '../hooks/useHash.js';
 import Marked from './Marked.jsx';
 
 // The full quotes, at the bottom of the About page.
 export default function Testimonials() {
-  const ref = useEffectOn(highlights);
+  const ref = useEffectOn(highlighter);
   return (
     <section className="testimonials" id={TESTIMONIALS.slice(1)} ref={ref}>
       <h2 tabIndex={-1}>What our clients say</h2>

@@ -115,25 +115,54 @@
   outline-color: var(--deep);
 }
 
-/* The marker. On the About page it is drawn when the words come up. */
+/* The marker. effects/highlighter.js draws the strokes and sets when each one starts (--at) and how long it takes
+   (--time). Until it has, or without it, the words have a plain yellow ground. */
 .praise mark,
 .testimonials mark {
   color: var(--ink);
-  padding: 0.02em 0.14em 0.06em;
-  margin: 0 -0.04em;
-  border-radius: 0.14em;
-  background: linear-gradient(var(--deep), var(--deep)) no-repeat 0 0 / 100% 100%;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  background: var(--deep);
 }
-.testimonials mark {
-  -webkit-box-decoration-break: slice;
-  box-decoration-break: slice;
-  background-size: 0 100%;
-  transition: background-size 0.9s 0.1s cubic-bezier(0.4, 0, 0.3, 1);
+:is(.praise, .testimonials) blockquote {
+  position: relative;
+  isolation: isolate;
 }
-.testimonials mark.drawn {
-  background-size: 100% 100%;
+.inked mark {
+  background: none !important;
+}
+.stroke {
+  position: absolute;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+  clip-path: inset(0 100% 0 0);
+}
+.stroke .stop {
+  opacity: 0; /* the ink gathers once the nib has stopped */
+}
+/* On black, a word is white until the marker has passed it. */
+.praise .inked mark span {
+  color: #fff;
+}
+/* A quote that is leaving keeps its marker until it has faded out. */
+.quotes .stroke,
+.quotes .stop,
+.quotes mark span {
+  transition: all 0s 0.25s;
+}
+:is(.testimonials, .quotes .on) .drawn .stroke {
+  clip-path: inset(0);
+  transition: clip-path var(--time) calc(var(--at) + var(--lag, 0s)) cubic-bezier(0.45, 0.1, 0.4, 1);
+}
+:is(.testimonials, .quotes .on) .drawn .stop {
+  opacity: 1;
+  transition: opacity 0.45s calc(var(--end) + var(--lag, 0s)) ease-out;
+}
+.quotes .on .drawn mark span {
+  color: var(--ink);
+  transition: color 0.1s calc(var(--at) + var(--lag, 0s));
+}
+.quotes .on {
+  --lag: 0.35s; /* the quote fades in first */
 }
 
 .testimonials {
@@ -176,7 +205,9 @@
 @media (prefers-reduced-motion: reduce) {
   .quotes figure,
   .quotes .on,
-  .testimonials mark {
-    transition: none;
+  .stroke,
+  .stop,
+  .praise mark span {
+    transition: none !important;
   }
 }
